@@ -1,0 +1,87 @@
+import productImage from "@/assets/product-chocolate.jpg";
+
+const ProductPage = () => {
+  return (
+    <main className="pt-20">
+      <section className="py-24 lg:py-32 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Image */}
+            <div className="flex justify-center">
+              <img
+                src={productImage}
+                alt="IDEXCY 75% Dark Chocolate with Monk Fruit"
+                className="max-w-sm w-full object-contain"
+              />
+            </div>
+
+            {/* Details */}
+            <div>
+              <div className="divider-gold mb-8" />
+              <h1 className="text-4xl md:text-5xl font-serif mb-4">
+                IDEXCY <span className="text-gold-gradient">75%</span>
+              </h1>
+              <p className="text-xl text-muted-foreground mb-8">
+                Dark Chocolate with Monk Fruit
+              </p>
+
+              {/* Clean Label */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-10">
+                <span>✦</span> Clean Label Certified
+              </div>
+
+              {/* Ingredients */}
+              <div className="mb-10">
+                <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Ingredients</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Cacao mass, cocoa butter, monk fruit extract. That's it.
+                </p>
+              </div>
+
+              {/* Benefits */}
+              <div className="mb-10">
+                <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Benefits</h3>
+                <ul className="space-y-3">
+                  {[
+                    "Zero refined sugar",
+                    "Rich in antioxidants & flavonoids",
+                    "Zero glycemic impact sweetener",
+                    "No preservatives or artificial flavors",
+                    "Supports heart health",
+                    "Mood-enhancing natural compounds",
+                  ].map((benefit) => (
+                    <li key={benefit} className="flex items-center gap-3 text-muted-foreground">
+                      <span className="text-primary text-xs">✦</span>
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* CTA */}
+              <button className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          {/* Story Section */}
+          <div className="mt-32 max-w-3xl mx-auto text-center">
+            <div className="divider-gold mx-auto mb-8" />
+            <h2 className="text-3xl md:text-4xl font-serif mb-8">The Story of <span className="text-gold-gradient">Our Chocolate</span></h2>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+              Every bar starts with ethically sourced cacao beans, slow-roasted to unlock deep, complex flavors. 
+              We grind them in small batches, blending only with pure cocoa butter and monk fruit extract.
+            </p>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              No shortcuts. No fillers. No compromise. Just chocolate the way it should be — 
+              pure, powerful, and honest.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default ProductPage;
