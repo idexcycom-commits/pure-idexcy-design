@@ -10,9 +10,9 @@ const Navbar = () => {
     { to: "/", label: "Home" },
     { to: "/product", label: "Product" },
     { to: "/about", label: "About" },
-    { to: "/contact", label: "Contact" },
+    
   ];
-
+//{ to: "/contact", label: "Contact" }
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">

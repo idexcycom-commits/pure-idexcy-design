@@ -77,7 +77,7 @@ const ContactPage = () => {
               <div>
                 <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-3">Email</h3>
                 <a href="mailto:hello@idexcy.com" className="text-muted-foreground hover:text-primary transition-colors">
-                  hello@idexcy.com
+                  idexcy.com@gmail.com
                 </a>
               </div>
               <div>

@@ -13,11 +13,11 @@ const HomePage = () => {
         <div className="absolute inset-0 bg-background/70" />
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto animate-fade-in">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight mb-6">
-            Simple. Strong.<br />
+           
             <span className="text-gold-gradient">Dark Chocolate.</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 font-body tracking-wide">
-            75% Dark Chocolate with Monk Fruit. No refined sugar.
+            Pure Dark Chocolate with Monk Fruit. No refined sugar.
           </p>
           <Link
             to="/product"

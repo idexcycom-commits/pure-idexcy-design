@@ -10,7 +10,7 @@ const ProductPage = () => {
             <div className="flex justify-center">
               <img
                 src={productImage}
-                alt="IDEXCY 75% Dark Chocolate with Monk Fruit"
+                alt="IDEXCY Extra Dark Chocolate with Monk Fruit"
                 className="max-w-sm w-full object-contain"
               />
             </div>
@@ -19,7 +19,7 @@ const ProductPage = () => {
             <div>
               <div className="divider-gold mb-8" />
               <h1 className="text-4xl md:text-5xl font-serif mb-4">
-                IDEXCY <span className="text-gold-gradient">75%</span>
+                IDEXCY 
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
                 Dark Chocolate with Monk Fruit
@@ -44,6 +44,7 @@ const ProductPage = () => {
                 <ul className="space-y-3">
                   {[
                     "Zero refined sugar",
+                    "90% cocoa content",
                     "Rich in antioxidants & flavonoids",
                     "Zero glycemic impact sweetener",
                     "No preservatives or artificial flavors",
@@ -60,7 +61,7 @@ const ProductPage = () => {
 
               {/* CTA */}
               <button className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto">
-                Add to Cart
+                Add to Cart <span className="text-muted-foreground mb-4">(Coming soon)</span>
               </button>
             </div>
           </div>
