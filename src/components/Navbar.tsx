@@ -84,6 +84,22 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            {user ? (
+              <button
+                onClick={() => { signOut(); setIsOpen(false); }}
+                className="flex items-center gap-2 py-3 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary"
+              >
+                <LogOut size={14} /> Sign Out
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                onClick={() => setIsOpen(false)}
+                className="block py-3 text-sm tracking-[0.15em] uppercase text-primary"
+              >
+                Login
+              </Link>
+            )}
           </div>
         )}
       </div>
