@@ -28,7 +28,7 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Instagram</a>
               <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Twitter</a>
-              <a href="mailto:hello@idexcy.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">hello@idexcy.com</a>
+              <a href="mailto:idexcy.com@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">idexcy.com@gmail.com</a>
             </div>
           </div>
         </div>
