@@ -36,6 +36,25 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            {user ? (
+              <button
+                onClick={() => signOut()}
+                className="flex items-center gap-2 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary transition-colors"
+              >
+                <LogOut size={14} /> Sign Out
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                className={`text-sm tracking-[0.15em] uppercase border border-primary/40 px-5 py-2 rounded transition-colors ${
+                  location.pathname === "/auth"
+                    ? "text-primary border-primary"
+                    : "text-primary hover:bg-primary hover:text-primary-foreground"
+                }`}
+              >
+                Login
+              </Link>
+            )}
           </div>
 
           {/* Mobile toggle */}
