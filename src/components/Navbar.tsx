@@ -1,18 +1,18 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { user, signOut } = useAuth();
 
   const links = [
     { to: "/", label: "Home" },
     { to: "/product", label: "Product" },
     { to: "/about", label: "About" },
-    
   ];
-//{ to: "/contact", label: "Contact" }
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -36,6 +36,25 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            {user ? (
+              <button
+                onClick={() => signOut()}
+                className="flex items-center gap-2 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary transition-colors"
+              >
+                <LogOut size={14} /> Sign Out
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                className={`text-sm tracking-[0.15em] uppercase border border-primary/40 px-5 py-2 rounded transition-colors ${
+                  location.pathname === "/auth"
+                    ? "text-primary border-primary"
+                    : "text-primary hover:bg-primary hover:text-primary-foreground"
+                }`}
+              >
+                Login
+              </Link>
+            )}
           </div>
 
           {/* Mobile toggle */}
@@ -65,6 +84,22 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            {user ? (
+              <button
+                onClick={() => { signOut(); setIsOpen(false); }}
+                className="flex items-center gap-2 py-3 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary"
+              >
+                <LogOut size={14} /> Sign Out
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                onClick={() => setIsOpen(false)}
+                className="block py-3 text-sm tracking-[0.15em] uppercase text-primary"
+              >
+                Login
+              </Link>
+            )}
           </div>
         )}
       </div>
