@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Home, Package, Info, Mail, User as UserIcon, LogIn, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import CartIcon from "./CartIcon";
 
@@ -10,15 +10,15 @@ const Navbar = () => {
   const { user } = useAuth();
 
   const links = [
-    { to: "/", label: "Home", Icon: Home },
-    { to: "/product", label: "Product", Icon: Package },
-    { to: "/about", label: "About", Icon: Info },
-    { to: "/contact", label: "Contact", Icon: Mail },
+    { to: "/", label: "Home" },
+    { to: "/product", label: "Product" },
+    { to: "/about", label: "About" },
+    { to: "/contact", label: "Contact" },
   ];
 
-  const iconClass = (active: boolean) =>
-    `inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
-      active ? "text-primary" : "text-muted-foreground hover:text-primary"
+  const linkClass = (active: boolean) =>
+    `text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
+      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
     }`;
 
   return (
@@ -30,41 +30,30 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center gap-3">
-            {links.map(({ to, label, Icon }) => (
+          <div className="hidden md:flex items-center gap-8">
+            {links.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                aria-label={label}
-                title={label}
-                className={iconClass(location.pathname === to)}
+                className={linkClass(location.pathname === to)}
               >
-                <Icon size={20} />
+                {label}
               </Link>
             ))}
             <CartIcon />
             <Link
               to={user ? "/profile" : "/auth"}
-              aria-label={user ? "Profile" : "Login"}
-              title={user ? "Profile" : "Login"}
-              className={iconClass(
+              className={linkClass(
                 location.pathname === "/profile" || location.pathname === "/auth"
               )}
             >
-              {user ? <UserIcon size={20} /> : <LogIn size={20} />}
+              {user ? "Profile" : "Login"}
             </Link>
           </div>
 
           {/* Mobile actions */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="md:hidden flex items-center gap-5">
             <CartIcon />
-            <Link
-              to={user ? "/profile" : "/auth"}
-              aria-label={user ? "Profile" : "Login"}
-              className="text-muted-foreground hover:text-primary"
-            >
-              {user ? <UserIcon size={20} /> : <LogIn size={20} />}
-            </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground"
@@ -77,18 +66,26 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {isOpen && (
-          <div className="md:hidden pb-6 animate-fade-in flex justify-around">
-            {links.map(({ to, label, Icon }) => (
+          <div className="md:hidden pb-6 animate-fade-in">
+            {links.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
                 onClick={() => setIsOpen(false)}
-                aria-label={label}
-                className={iconClass(location.pathname === to)}
+                className={`block py-3 ${linkClass(location.pathname === to)}`}
               >
-                <Icon size={22} />
+                {label}
               </Link>
             ))}
+            <Link
+              to={user ? "/profile" : "/auth"}
+              onClick={() => setIsOpen(false)}
+              className={`block py-3 ${linkClass(
+                location.pathname === "/profile" || location.pathname === "/auth"
+              )}`}
+            >
+              {user ? "Profile" : "Login"}
+            </Link>
           </div>
         )}
       </div>
