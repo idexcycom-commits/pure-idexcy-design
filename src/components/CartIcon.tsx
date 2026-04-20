@@ -1,24 +1,21 @@
-import { Link } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 
-const CartIcon = ({ onClick }: { onClick?: () => void }) => {
+const CartLink = ({ onClick }: { onClick?: () => void }) => {
   const { itemCount } = useCart();
+  const location = useLocation();
+  const active = location.pathname === "/cart";
   return (
     <Link
       to="/cart"
       onClick={onClick}
-      aria-label="Cart"
-      className="relative inline-flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+      className={`text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
+        active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+      }`}
     >
-      <ShoppingBag size={20} />
-      {itemCount > 0 && (
-        <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-gradient text-primary-foreground text-[10px] font-medium flex items-center justify-center">
-          {itemCount}
-        </span>
-      )}
+      My Cart{itemCount > 0 && <span className="text-primary"> ({itemCount})</span>}
     </Link>
   );
 };
 
-export default CartIcon;
+export default CartLink;
