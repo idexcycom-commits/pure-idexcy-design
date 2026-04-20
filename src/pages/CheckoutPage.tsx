@@ -1,0 +1,147 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { CreditCard, Smartphone, Banknote, Check } from "lucide-react";
+import { useCart } from "@/hooks/useCart";
+
+const formatINR = (n: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+type Method = "card" | "upi" | "cod";
+
+const methods: { id: Method; label: string; desc: string; Icon: typeof CreditCard }[] = [
+  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay", Icon: CreditCard },
+  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm", Icon: Smartphone },
+  { id: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives", Icon: Banknote },
+];
+
+const CheckoutPage = () => {
+  const { items, subtotal, clear } = useCart();
+  const [method, setMethod] = useState<Method>("card");
+  const [placed, setPlaced] = useState(false);
+  const navigate = useNavigate();
+
+  if (placed) {
+    return (
+      <main className="pt-20 min-h-screen">
+        <section className="py-32 px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gold-gradient mb-8">
+              <Check size={36} className="text-primary-foreground" />
+            </div>
+            <div className="divider-gold mx-auto mb-6" />
+            <h1 className="text-4xl md:text-5xl font-serif mb-6">Order Placed</h1>
+            <p className="text-muted-foreground text-lg mb-10">
+              Thank you. Your order has been received and is being prepared with care.
+            </p>
+            <Link
+              to="/"
+              className="inline-block bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
+            >
+              Back to Home
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <main className="pt-20 min-h-screen">
+        <section className="py-32 px-6 text-center">
+          <p className="text-muted-foreground mb-8">Your cart is empty.</p>
+          <Link
+            to="/product"
+            className="inline-block bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase"
+          >
+            Shop Now
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  const placeOrder = () => {
+    clear();
+    setPlaced(true);
+  };
+
+  return (
+    <main className="pt-20 min-h-screen">
+      <section className="py-24 lg:py-32 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="divider-gold mb-8" />
+          <h1 className="text-4xl md:text-5xl font-serif mb-12">Checkout</h1>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Payment selection */}
+            <div className="lg:col-span-2">
+              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Payment Method</h2>
+              <div className="space-y-4">
+                {methods.map(({ id, label, desc, Icon }) => {
+                  const active = method === id;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => setMethod(id)}
+                      className={`w-full flex items-center gap-5 p-6 border text-left transition-all ${
+                        active
+                          ? "border-primary ring-1 ring-primary"
+                          : "border-border hover:border-primary/40"
+                      }`}
+                    >
+                      <Icon size={24} className={active ? "text-primary" : "text-muted-foreground"} />
+                      <div className="flex-1">
+                        <p className="font-serif text-lg">{label}</p>
+                        <p className="text-sm text-muted-foreground">{desc}</p>
+                      </div>
+                      <span
+                        className={`w-4 h-4 rounded-full border ${
+                          active ? "border-primary bg-gold-gradient" : "border-border"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Order summary */}
+            <div>
+              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Order Summary</h2>
+              <div className="border border-border p-6 space-y-4">
+                {items.map((i) => (
+                  <div key={i.id} className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">
+                      {i.name} × {i.quantity}
+                    </span>
+                    <span>{formatINR(i.price * i.quantity)}</span>
+                  </div>
+                ))}
+                <div className="border-t border-border pt-4 flex justify-between">
+                  <span className="text-xs tracking-[0.2em] uppercase">Total</span>
+                  <span className="font-serif text-xl text-gold-gradient">{formatINR(subtotal)}</span>
+                </div>
+              </div>
+
+              <button
+                onClick={placeOrder}
+                className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
+              >
+                Place Order
+              </button>
+              <button
+                onClick={() => navigate("/cart")}
+                className="w-full mt-3 text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-primary py-2"
+              >
+                ← Back to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default CheckoutPage;
