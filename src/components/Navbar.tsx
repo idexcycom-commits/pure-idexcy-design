@@ -1,19 +1,26 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X, LogOut } from "lucide-react";
+import { Home, Package, Info, Mail, User as UserIcon, LogIn, Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import CartIcon from "./CartIcon";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
 
   const links = [
-    { to: "/", label: "Home" },
-    { to: "/product", label: "Product" },
-    { to: "/about", label: "About" },
+    { to: "/", label: "Home", Icon: Home },
+    { to: "/product", label: "Product", Icon: Package },
+    { to: "/about", label: "About", Icon: Info },
+    { to: "/contact", label: "Contact", Icon: Mail },
   ];
+
+  const iconClass = (active: boolean) =>
+    `inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
+      active ? "text-primary" : "text-muted-foreground hover:text-primary"
+    }`;
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -23,45 +30,41 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center gap-10">
-            {links.map((link) => (
+          <div className="hidden md:flex items-center gap-3">
+            {links.map(({ to, label, Icon }) => (
               <Link
-                key={link.to}
-                to={link.to}
-                className={`text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
-                  location.pathname === link.to
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
+                key={to}
+                to={to}
+                aria-label={label}
+                title={label}
+                className={iconClass(location.pathname === to)}
               >
-                {link.label}
+                <Icon size={20} />
               </Link>
             ))}
             <CartIcon />
-            {user ? (
-              <button
-                onClick={() => signOut()}
-                className="flex items-center gap-2 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary transition-colors"
-              >
-                <LogOut size={14} /> Sign Out
-              </button>
-            ) : (
-              <Link
-                to="/auth"
-                className={`text-sm tracking-[0.15em] uppercase border border-primary/40 px-5 py-2 rounded transition-colors ${
-                  location.pathname === "/auth"
-                    ? "text-primary border-primary"
-                    : "text-primary hover:bg-primary hover:text-primary-foreground"
-                }`}
-              >
-                Login
-              </Link>
-            )}
+            <Link
+              to={user ? "/profile" : "/auth"}
+              aria-label={user ? "Profile" : "Login"}
+              title={user ? "Profile" : "Login"}
+              className={iconClass(
+                location.pathname === "/profile" || location.pathname === "/auth"
+              )}
+            >
+              {user ? <UserIcon size={20} /> : <LogIn size={20} />}
+            </Link>
           </div>
 
           {/* Mobile actions */}
-          <div className="md:hidden flex items-center gap-5">
+          <div className="md:hidden flex items-center gap-4">
             <CartIcon />
+            <Link
+              to={user ? "/profile" : "/auth"}
+              aria-label={user ? "Profile" : "Login"}
+              className="text-muted-foreground hover:text-primary"
+            >
+              {user ? <UserIcon size={20} /> : <LogIn size={20} />}
+            </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground"
@@ -74,37 +77,18 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {isOpen && (
-          <div className="md:hidden pb-6 animate-fade-in">
-            {links.map((link) => (
+          <div className="md:hidden pb-6 animate-fade-in flex justify-around">
+            {links.map(({ to, label, Icon }) => (
               <Link
-                key={link.to}
-                to={link.to}
+                key={to}
+                to={to}
                 onClick={() => setIsOpen(false)}
-                className={`block py-3 text-sm tracking-[0.15em] uppercase transition-colors ${
-                  location.pathname === link.to
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
+                aria-label={label}
+                className={iconClass(location.pathname === to)}
               >
-                {link.label}
+                <Icon size={22} />
               </Link>
             ))}
-            {user ? (
-              <button
-                onClick={() => { signOut(); setIsOpen(false); }}
-                className="flex items-center gap-2 py-3 text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-primary"
-              >
-                <LogOut size={14} /> Sign Out
-              </button>
-            ) : (
-              <Link
-                to="/auth"
-                onClick={() => setIsOpen(false)}
-                className="block py-3 text-sm tracking-[0.15em] uppercase text-primary"
-              >
-                Login
-              </Link>
-            )}
           </div>
         )}
       </div>
