@@ -1,6 +1,25 @@
 import productImage from "@/assets/product-chocolate.jpg";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "@/hooks/useCart";
+import { toast } from "sonner";
+
+const PRODUCT = {
+  id: "idexcy-dark-monkfruit-90",
+  name: "IDEXCY Dark Chocolate with Monk Fruit",
+  price: 499,
+  image: productImage,
+};
 
 const ProductPage = () => {
+  const { addItem } = useCart();
+  const navigate = useNavigate();
+
+  const handleAdd = () => {
+    addItem(PRODUCT);
+    toast.success("Added to cart");
+    navigate("/cart");
+  };
+
   return (
     <main className="pt-20">
       <section className="py-24 lg:py-32 px-6">
@@ -60,8 +79,11 @@ const ProductPage = () => {
               </div>
 
               {/* CTA */}
-              <button className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto">
-                Add to Cart <span className="text-muted-foreground mb-4">(Coming soon)</span>
+              <button
+                onClick={handleAdd}
+                className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto"
+              >
+                Add to Cart — ₹499
               </button>
             </div>
           </div>
