@@ -76,6 +76,7 @@ const Navbar = () => {
               >
                 {label}
               </Link>
+            ))}
             <div className="block py-3">
               <CartIcon onClick={() => setIsOpen(false)} />
             </div>
