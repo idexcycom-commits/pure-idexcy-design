@@ -76,7 +76,9 @@ const Navbar = () => {
               >
                 {label}
               </Link>
-            ))}
+            <div className="block py-3">
+              <CartIcon onClick={() => setIsOpen(false)} />
+            </div>
             <Link
               to={user ? "/profile" : "/auth"}
               onClick={() => setIsOpen(false)}
