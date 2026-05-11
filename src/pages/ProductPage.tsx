@@ -5,6 +5,7 @@ import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { ChevronDown } from "lucide-react";
 
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
@@ -17,6 +18,7 @@ const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [readMore, setReadMore] = useState(false);
 
   const handleAdd = () => {
     addItem(PRODUCT);
@@ -80,6 +82,40 @@ const ProductPage = () => {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              {/* Read More */}
+              <div className="mb-10 border-t border-primary/20 pt-6">
+                <button
+                  onClick={() => setReadMore((v) => !v)}
+                  className="flex items-center gap-2 text-sm tracking-[0.15em] uppercase text-primary hover:opacity-80 transition-opacity"
+                  aria-expanded={readMore}
+                >
+                  Read More
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${readMore ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {readMore && (
+                  <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div>
+                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Storage</h4>
+                      <p>Store below 25°C in a cool, dry place away from direct sunlight.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Shelf Life</h4>
+                      <p>Best consumed within 1 year of manufacture.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Care</h4>
+                      <p>Avoid contact with water and moisture — it will spoil the texture and fiber.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Tasting Note</h4>
+                      <p>Do not pair with sweets — it may taste more bitter by contrast. Best enjoyed on its own.</p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* CTA */}
