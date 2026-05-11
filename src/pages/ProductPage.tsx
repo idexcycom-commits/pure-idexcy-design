@@ -16,6 +16,7 @@ const PRODUCT = {
 const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   const handleAdd = () => {
     addItem(PRODUCT);
