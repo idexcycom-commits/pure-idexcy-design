@@ -105,8 +105,36 @@ const ProductPage = () => {
               pure, powerful, and honest.
             </p>
           </div>
+
+          {/* Packaging Image */}
+          <div className="mt-32 max-w-5xl mx-auto text-center">
+            <div className="divider-gold mx-auto mb-8" />
+            <h2 className="text-3xl md:text-4xl font-serif mb-4">The <span className="text-gold-gradient">Packaging</span></h2>
+            <p className="text-muted-foreground mb-10">Click the image to zoom in.</p>
+            <button
+              onClick={() => setZoomOpen(true)}
+              className="block w-full group cursor-zoom-in"
+              aria-label="Zoom packaging image"
+            >
+              <img
+                src={packagingImage}
+                alt="IDEXCY 90% Dark Chocolate with Monk Fruit packaging — front and back"
+                className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </button>
+          </div>
         </div>
       </section>
+
+      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+        <DialogContent className="max-w-[95vw] w-full p-0 bg-background border-primary/20">
+          <img
+            src={packagingImage}
+            alt="IDEXCY packaging zoomed"
+            className="w-full h-auto"
+          />
+        </DialogContent>
+      </Dialog>
     </main>
   );
 };
