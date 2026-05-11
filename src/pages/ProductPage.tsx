@@ -1,7 +1,10 @@
 import productImage from "@/assets/product-chocolate.jpg";
+import packagingImage from "@/assets/idexcy-packaging.png";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
+import { useState } from "react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
