@@ -34,7 +34,7 @@ const ProductPage = () => {
               <img
                 src={productImage}
                 alt="IDEXCY Extra Dark Chocolate with Monk Fruit"
-                className="max-w-sm w-full object-contain"
+                className="max-w-[260px] w-full object-contain"
               />
             </div>
 
