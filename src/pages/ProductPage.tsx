@@ -110,10 +110,7 @@ const ProductPage = () => {
                       <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Care</h4>
                       <p>Avoid contact with water and moisture — it will spoil the texture and fiber.</p>
                     </div>
-                    <div>
-                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Tasting Note</h4>
-                      <p>Do not pair with sweets — it may taste more bitter by contrast. Best enjoyed on its own.</p>
-                    </div>
+                    
                   </div>
                 )}
               </div>
@@ -123,7 +120,7 @@ const ProductPage = () => {
                 onClick={handleAdd}
                 className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto"
               >
-                Add to Cart — ₹499
+                Add to Cart — ₹499 
               </button>
             </div>
           </div>
@@ -141,8 +138,8 @@ const ProductPage = () => {
               pure, powerful, and honest.
             </p>
           </div>
-
-          {/* Packaging Image */}
+{/*
+          
           <div className="mt-32 max-w-5xl mx-auto text-center">
             <div className="divider-gold mx-auto mb-8" />
             <h2 className="text-3xl md:text-4xl font-serif mb-4">The <span className="text-gold-gradient">Packaging</span></h2>
@@ -158,10 +155,10 @@ const ProductPage = () => {
                 className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </button>
-          </div>
+          </div>   */}
         </div>
       </section>
-
+{/*
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
         <DialogContent className="max-w-[95vw] w-full p-0 bg-background border-primary/20">
           <img
@@ -170,7 +167,7 @@ const ProductPage = () => {
             className="w-full h-auto"
           />
         </DialogContent>
-      </Dialog>
+      </Dialog>*/}
     </main>
   );
 };
