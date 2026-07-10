@@ -20,21 +20,26 @@ const AuthPage = () => {
   }, [user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
+    console.log("button pressed 0");
     e.preventDefault();
     setBusy(true);
+    console.log("button pressed");
     try {
       if (mode === "signup") {
         await signUp(name, email, password);
         toast.success("Account created.");
+        console.log("button pressed account");
       } else {
         await signIn(email, password);
         toast.success("Welcome back.");
+        console.log("button pressed signin");
       }
       navigate("/");
     } catch (err: any) {
       toast.error(err.message ?? "Authentication failed");
     } finally {
       setBusy(false);
+      console.log("1234");
     }
   };
 
@@ -52,7 +57,7 @@ const AuthPage = () => {
             {mode === "signin" ? "Sign in to continue" : "Join the IDEXCY circle"}
           </p>
         </div>
-
+       
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === "signup" && (
             <div>
@@ -77,7 +82,7 @@ const AuthPage = () => {
           {mode === "signin" ? "New to IDEXCY?" : "Already have an account?"}{" "}
           <button
             type="button"
-            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+         onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
             className="text-primary hover:underline"
           >
             {mode === "signin" ? "Create one" : "Sign in"}

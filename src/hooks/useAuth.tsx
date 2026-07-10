@@ -78,6 +78,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
+    console.log("SignIN");
     const data = await parseResponse(res);
     const u: AuthUser = data.user ?? { email, ...(data.name ? { name: data.name } : {}) };
     persist(u, data.token);
@@ -89,6 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
     });
+    console.log("SignUP");
     const data = await parseResponse(res);
     const u: AuthUser = data.user ?? { name, email };
     persist(u, data.token);
