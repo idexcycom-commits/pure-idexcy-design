@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
-const API_BASE = "https://d1-server.idexcy-com.workers.dev/api";
 const STORAGE_KEY = "idexcy_auth";
 
 export type AuthUser = {
@@ -33,18 +33,18 @@ const Ctx = createContext<AuthCtx>({
   signOut: async () => {},
 });
 
-const parseResponse = async (res: Response) => {
-  const text = await res.text();
-  let data: any = {};
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch {
-    data = { message: text };
+const callAuthApi = async (body: Record<string, string>) => {
+  const { data, error } = await supabase.functions.invoke("auth-proxy", { body });
+
+  if (error) {
+    throw new Error(error.message || "Authentication service is unavailable");
   }
-  if (!res.ok) {
-    throw new Error(data?.error || data?.message || `Request failed (${res.status})`);
+
+  if (!data?.ok) {
+    throw new Error(data?.error || "Authentication failed");
   }
-  return data;
+
+  return data.data ?? {};
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -73,25 +73,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const signIn = async (email: string, password: string) => {
-    const res = await fetch(`${API_BASE}/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-    console.log("SignIN");
-    const data = await parseResponse(res);
+    const data = await callAuthApi({ action: "login", email, password });
     const u: AuthUser = data.user ?? { email, ...(data.name ? { name: data.name } : {}) };
     persist(u, data.token);
   };
 
   const signUp = async (name: string, email: string, password: string) => {
-    const res = await fetch(`${API_BASE}/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
-    });
-    console.log("SignUP");
-    const data = await parseResponse(res);
+    const data = await callAuthApi({ action: "register", name, email, password });
     const u: AuthUser = data.user ?? { name, email };
     persist(u, data.token);
   };
