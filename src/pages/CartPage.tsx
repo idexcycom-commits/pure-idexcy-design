@@ -1,13 +1,68 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { z } from "zod";
 import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "@/hooks/use-toast";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
+const customerSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100),
+  email: z.string().trim().email("Invalid email").max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Phone number is too short")
+    .max(20, "Phone number is too long")
+    .regex(/^[0-9+\-\s()]+$/, "Invalid phone number"),
+  location: z.string().trim().min(5, "Please enter a full delivery address").max(500),
+});
+
+export type CustomerDetails = z.infer<typeof customerSchema>;
+const CUSTOMER_KEY = "idexcy_customer";
+
 const CartPage = () => {
   const { items, updateQty, removeItem, subtotal } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
+
+  const [form, setForm] = useState<CustomerDetails>(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOMER_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return {
+      name: user?.name ?? "",
+      email: user?.email ?? "",
+      phone: "",
+      location: "",
+    };
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof CustomerDetails, string>>>({});
+
+  const update = (k: keyof CustomerDetails, v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+
+  const handleCheckout = () => {
+    const parsed = customerSchema.safeParse(form);
+    if (!parsed.success) {
+      const fieldErrors: Partial<Record<keyof CustomerDetails, string>> = {};
+      parsed.error.issues.forEach((i) => {
+        const key = i.path[0] as keyof CustomerDetails;
+        if (!fieldErrors[key]) fieldErrors[key] = i.message;
+      });
+      setErrors(fieldErrors);
+      toast({ title: "Please complete your details", description: "Fix the highlighted fields to continue.", variant: "destructive" });
+      return;
+    }
+    localStorage.setItem(CUSTOMER_KEY, JSON.stringify(parsed.data));
+    navigate("/checkout", { state: { customer: parsed.data } });
+  };
 
   return (
     <main className="pt-20 min-h-screen">
@@ -75,13 +130,62 @@ const CartPage = () => {
                 ))}
               </div>
 
+              {/* Customer details */}
+              <div className="mt-16">
+                <div className="divider-gold mb-6" />
+                <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-8">
+                  Delivery Details
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Field
+                    label="Full Name"
+                    value={form.name}
+                    onChange={(v) => update("name", v)}
+                    error={errors.name}
+                    placeholder="Your name"
+                  />
+                  <Field
+                    label="Email"
+                    type="email"
+                    value={form.email}
+                    onChange={(v) => update("email", v)}
+                    error={errors.email}
+                    placeholder="you@example.com"
+                  />
+                  <Field
+                    label="Phone Number"
+                    type="tel"
+                    value={form.phone}
+                    onChange={(v) => update("phone", v)}
+                    error={errors.phone}
+                    placeholder="+91 90000 00000"
+                  />
+                  <div className="md:col-span-2">
+                    <label className="block text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">
+                      Delivery Address
+                    </label>
+                    <textarea
+                      value={form.location}
+                      onChange={(e) => update("location", e.target.value)}
+                      placeholder="House / flat, street, city, state, PIN code"
+                      rows={3}
+                      className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none"
+                    />
+                    {errors.location && (
+                      <p className="text-xs text-destructive mt-2">{errors.location}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
               <div className="mt-12 flex flex-col items-end gap-6">
                 <div className="text-right">
                   <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">Subtotal</p>
                   <p className="text-3xl font-serif text-gold-gradient">{formatINR(subtotal)}</p>
                 </div>
                 <button
-                  onClick={() => navigate("/checkout")}
+                  onClick={handleCheckout}
                   className="bg-gold-gradient text-primary-foreground px-12 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
                 >
                   Proceed to Checkout
@@ -94,5 +198,35 @@ const CartPage = () => {
     </main>
   );
 };
+
+const Field = ({
+  label,
+  value,
+  onChange,
+  error,
+  type = "text",
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  type?: string;
+  placeholder?: string;
+}) => (
+  <div>
+    <label className="block text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">
+      {label}
+    </label>
+    <input
+      type={type}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+    />
+    {error && <p className="text-xs text-destructive mt-2">{error}</p>}
+  </div>
+);
 
 export default CartPage;

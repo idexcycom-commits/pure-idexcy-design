@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { CreditCard, Smartphone, Banknote, Check } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import type { CustomerDetails } from "./CartPage";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
@@ -19,6 +20,23 @@ const CheckoutPage = () => {
   const [method, setMethod] = useState<Method>("card");
   const [placed, setPlaced] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [customer, setCustomer] = useState<CustomerDetails | null>(() => {
+    const state = (location.state as { customer?: CustomerDetails } | null)?.customer;
+    if (state) return state;
+    try {
+      const raw = localStorage.getItem("idexcy_customer");
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return null;
+  });
+
+  useEffect(() => {
+    if (!customer && !placed && items.length > 0) {
+      navigate("/cart", { replace: true });
+    }
+  }, [customer, placed, items.length, navigate]);
 
   if (placed) {
     return (
@@ -123,6 +141,24 @@ const CheckoutPage = () => {
                   <span className="font-serif text-xl text-gold-gradient">{formatINR(subtotal)}</span>
                 </div>
               </div>
+
+              {customer && (
+                <div className="border border-border p-6 mt-6 space-y-2 text-sm">
+                  <div className="flex justify-between items-start gap-4">
+                    <span className="text-xs tracking-[0.2em] uppercase text-muted-foreground">Deliver To</span>
+                    <button
+                      onClick={() => navigate("/cart")}
+                      className="text-xs tracking-[0.15em] uppercase text-primary hover:opacity-80"
+                    >
+                      Edit
+                    </button>
+                  </div>
+                  <p className="font-serif text-base">{customer.name}</p>
+                  <p className="text-muted-foreground">{customer.email}</p>
+                  <p className="text-muted-foreground">{customer.phone}</p>
+                  <p className="text-muted-foreground whitespace-pre-line">{customer.location}</p>
+                </div>
+              )}
 
               <button
                 onClick={placeOrder}
