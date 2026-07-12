@@ -142,6 +142,24 @@ const CheckoutPage = () => {
                 </div>
               </div>
 
+              {customer && (
+                <div className="border border-border p-6 mt-6 space-y-2 text-sm">
+                  <div className="flex justify-between items-start gap-4">
+                    <span className="text-xs tracking-[0.2em] uppercase text-muted-foreground">Deliver To</span>
+                    <button
+                      onClick={() => navigate("/cart")}
+                      className="text-xs tracking-[0.15em] uppercase text-primary hover:opacity-80"
+                    >
+                      Edit
+                    </button>
+                  </div>
+                  <p className="font-serif text-base">{customer.name}</p>
+                  <p className="text-muted-foreground">{customer.email}</p>
+                  <p className="text-muted-foreground">{customer.phone}</p>
+                  <p className="text-muted-foreground whitespace-pre-line">{customer.location}</p>
+                </div>
+              )}
+
               <button
                 onClick={placeOrder}
                 className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
