@@ -1,17 +1,30 @@
-import productImage from "@/assets/product-chocolate.jpg";
-import packagingImage from "@/assets/idexcy-packaging.png";
+import frontAsset from "@/assets/idexcy-front.png.asset.json";
+import backAsset from "@/assets/idexcy-back.png.asset.json";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronDown } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+
+const IMAGES = [
+  { src: frontAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
+  { src: backAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
+];
 
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 499,
-  image: productImage,
+  image: frontAsset.url,
 };
 
 const ProductPage = () => {
