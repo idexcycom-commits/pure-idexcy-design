@@ -27,6 +27,53 @@ const PRODUCT = {
   image: frontAsset.url,
 };
 
+const ProductCarousel = () => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", () => setCurrent(api.selectedScrollSnap()));
+    const interval = setInterval(() => api.scrollNext(), 3500);
+    return () => clearInterval(interval);
+  }, [api]);
+
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full max-w-[320px]">
+        <CarouselContent>
+          {IMAGES.map((img) => (
+            <CarouselItem key={img.src}>
+              <div className="flex justify-center">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="max-w-[280px] w-full object-contain"
+                />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="border-primary/40 text-primary" />
+        <CarouselNext className="border-primary/40 text-primary" />
+      </Carousel>
+      <div className="flex gap-2">
+        {IMAGES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => api?.scrollTo(i)}
+            aria-label={`Go to image ${i + 1}`}
+            className={`h-1.5 w-6 transition-colors ${
+              current === i ? "bg-primary" : "bg-primary/30"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
