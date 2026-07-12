@@ -20,6 +20,23 @@ const CheckoutPage = () => {
   const [method, setMethod] = useState<Method>("card");
   const [placed, setPlaced] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [customer, setCustomer] = useState<CustomerDetails | null>(() => {
+    const state = (location.state as { customer?: CustomerDetails } | null)?.customer;
+    if (state) return state;
+    try {
+      const raw = localStorage.getItem("idexcy_customer");
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return null;
+  });
+
+  useEffect(() => {
+    if (!customer && !placed && items.length > 0) {
+      navigate("/cart", { replace: true });
+    }
+  }, [customer, placed, items.length, navigate]);
 
   if (placed) {
     return (
