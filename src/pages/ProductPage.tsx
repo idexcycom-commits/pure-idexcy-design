@@ -1,17 +1,77 @@
-import productImage from "@/assets/product-chocolate.jpg";
-import packagingImage from "@/assets/idexcy-packaging.png";
+import frontAsset from "@/assets/idexcy-front.png.asset.json";
+import backAsset from "@/assets/idexcy-back.png.asset.json";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronDown } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+
+const IMAGES = [
+  { src: frontAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
+  { src: backAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
+];
 
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 499,
-  image: productImage,
+  image: frontAsset.url,
+};
+
+const ProductCarousel = () => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", () => setCurrent(api.selectedScrollSnap()));
+    const interval = setInterval(() => api.scrollNext(), 3500);
+    return () => clearInterval(interval);
+  }, [api]);
+
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full max-w-[320px]">
+        <CarouselContent>
+          {IMAGES.map((img) => (
+            <CarouselItem key={img.src}>
+              <div className="flex justify-center">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="max-w-[280px] w-full object-contain"
+                />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="border-primary/40 text-primary" />
+        <CarouselNext className="border-primary/40 text-primary" />
+      </Carousel>
+      <div className="flex gap-2">
+        {IMAGES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => api?.scrollTo(i)}
+            aria-label={`Go to image ${i + 1}`}
+            className={`h-1.5 w-6 transition-colors ${
+              current === i ? "bg-primary" : "bg-primary/30"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
 };
 
 const ProductPage = () => {
@@ -31,14 +91,9 @@ const ProductPage = () => {
       <section className="py-24 lg:py-32 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Image */}
-            <div className="flex justify-center">
-              <img
-                src={productImage}
-                alt="IDEXCY Extra Dark Chocolate with Monk Fruit"
-                className="max-w-[260px] w-full object-contain"
-              />
-            </div>
+            {/* Image Carousel */}
+            <ProductCarousel />
+
 
             {/* Details */}
             <div>
