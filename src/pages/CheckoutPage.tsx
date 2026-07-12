@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { CreditCard, Smartphone, Banknote, Check } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import type { CustomerDetails } from "./CartPage";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
