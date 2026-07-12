@@ -44,14 +44,9 @@ const ProductPage = () => {
       <section className="py-24 lg:py-32 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Image */}
-            <div className="flex justify-center">
-              <img
-                src={productImage}
-                alt="IDEXCY Extra Dark Chocolate with Monk Fruit"
-                className="max-w-[260px] w-full object-contain"
-              />
-            </div>
+            {/* Image Carousel */}
+            <ProductCarousel />
+
 
             {/* Details */}
             <div>
