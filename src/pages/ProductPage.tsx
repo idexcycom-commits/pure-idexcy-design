@@ -1,5 +1,5 @@
-import frontAsset from "@/assets/idexcy-front.png.asset.json";
-import backAsset from "@/assets/idexcy-back.png.asset.json";
+import frontImage from "@/assets/idexcy-front.png";
+import backImage from "@/assets/idexcy-back.png";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
@@ -16,15 +16,15 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-  { src: frontAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
-  { src: backAsset.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
+  { src: frontImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
+  { src: backImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
 ];
 
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 499,
-  image: frontAsset.url,
+  image: frontImage,
 };
 
 const ProductCarousel = () => {
