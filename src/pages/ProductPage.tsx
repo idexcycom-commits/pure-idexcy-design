@@ -1,5 +1,5 @@
-import frontAsset from "@/assets/idexcy-front.png.asset.json";
-import backAsset from "@/assets/idexcy-back.png.asset.json";
+import frontImage from "@/assets/idexcy-front.png";
+import backImage from "@/assets/idexcy-back.png";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
