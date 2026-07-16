@@ -98,9 +98,83 @@ const CheckoutPage = () => {
     );
   }
 
-  const placeOrder = () => {
-    clear();
-    setPlaced(true);
+  const placeOrder = async () => {
+    if (processing) return;
+
+    // Cash on Delivery — skip payment gateway
+    if (method === "cod") {
+      clear();
+      setPlaced(true);
+      return;
+    }
+
+    setProcessing(true);
+    try {
+      const ok = await loadRazorpay();
+      if (!ok) throw new Error("Failed to load Razorpay");
+
+      const { data, error } = await supabase.functions.invoke("razorpay-create-order", {
+        body: {
+          amount: subtotal,
+          currency: "INR",
+          receipt: `idexcy_${Date.now()}`,
+          notes: {
+            customer_name: customer?.name ?? "",
+            customer_email: customer?.email ?? "",
+            customer_phone: customer?.phone ?? "",
+          },
+        },
+      });
+      if (error) throw error;
+      const { order, keyId } = data as { order: any; keyId: string };
+
+      const rzp = new window.Razorpay({
+        key: keyId,
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.id,
+        name: "IDEXCY",
+        description: "Dark Chocolate with Monk Fruit",
+        prefill: {
+          name: customer?.name,
+          email: customer?.email,
+          contact: customer?.phone,
+        },
+        notes: {
+          address: customer?.location ?? "",
+        },
+        theme: { color: "#c9a24a" },
+        method: method === "upi" ? { upi: true } : undefined,
+        handler: async (response: any) => {
+          try {
+            const { data: v, error: verr } = await supabase.functions.invoke("razorpay-verify", {
+              body: response,
+            });
+            if (verr || !v?.valid) throw new Error("Signature verification failed");
+            clear();
+            setPlaced(true);
+          } catch (e) {
+            console.error(e);
+            toast.error("Payment verification failed. Please contact support.");
+          } finally {
+            setProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setProcessing(false),
+        },
+      });
+      rzp.on("payment.failed", (resp: any) => {
+        console.error(resp?.error);
+        toast.error(resp?.error?.description ?? "Payment failed");
+        setProcessing(false);
+      });
+      rzp.open();
+    } catch (e: any) {
+      console.error(e);
+      toast.error(e?.message ?? "Could not start payment");
+      setProcessing(false);
+    }
   };
 
   return (
