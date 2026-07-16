@@ -23,7 +23,8 @@ const IMAGES = [
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
   name: "IDEXCY Dark Chocolate with Monk Fruit",
-  price: 499,
+  price: 359,
+  originalPrice: 499,
   image: frontImage,
 };
 
