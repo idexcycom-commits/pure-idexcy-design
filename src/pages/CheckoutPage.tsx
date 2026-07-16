@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { CreditCard, Smartphone, Banknote, Check, Loader2 } from "lucide-react";
+import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -15,13 +15,6 @@ declare global {
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
-type Method = "card" | "upi" | "cod";
-
-const methods: { id: Method; label: string; desc: string; Icon: typeof CreditCard }[] = [
-  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay — via Razorpay", Icon: CreditCard },
-  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm — via Razorpay", Icon: Smartphone },
-  { id: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives", Icon: Banknote },
-];
 
 const loadRazorpay = () =>
   new Promise<boolean>((resolve) => {
@@ -35,7 +28,6 @@ const loadRazorpay = () =>
 
 const CheckoutPage = () => {
   const { items, subtotal, clear } = useCart();
-  const [method, setMethod] = useState<Method>("card");
   const [placed, setPlaced] = useState(false);
   const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
@@ -101,12 +93,6 @@ const CheckoutPage = () => {
   const placeOrder = async () => {
     if (processing) return;
 
-    // Cash on Delivery — skip payment gateway
-    if (method === "cod") {
-      clear();
-      setPlaced(true);
-      return;
-    }
 
     setProcessing(true);
     try {
@@ -144,7 +130,6 @@ const CheckoutPage = () => {
           address: customer?.location ?? "",
         },
         theme: { color: "#c9a24a" },
-        method: method === "upi" ? { upi: true } : undefined,
         handler: async (response: any) => {
           try {
             const { data: v, error: verr } = await supabase.functions.invoke("razorpay-verify", {
@@ -185,35 +170,17 @@ const CheckoutPage = () => {
           <h1 className="text-4xl md:text-5xl font-serif mb-12">Checkout</h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Payment selection */}
+            {/* Payment notice */}
             <div className="lg:col-span-2">
-              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Payment Method</h2>
-              <div className="space-y-4">
-                {methods.map(({ id, label, desc, Icon }) => {
-                  const active = method === id;
-                  return (
-                    <button
-                      key={id}
-                      onClick={() => setMethod(id)}
-                      className={`w-full flex items-center gap-5 p-6 border text-left transition-all ${
-                        active
-                          ? "border-primary ring-1 ring-primary"
-                          : "border-border hover:border-primary/40"
-                      }`}
-                    >
-                      <Icon size={24} className={active ? "text-primary" : "text-muted-foreground"} />
-                      <div className="flex-1">
-                        <p className="font-serif text-lg">{label}</p>
-                        <p className="text-sm text-muted-foreground">{desc}</p>
-                      </div>
-                      <span
-                        className={`w-4 h-4 rounded-full border ${
-                          active ? "border-primary bg-gold-gradient" : "border-border"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
+              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Payment</h2>
+              <div className="border border-border p-8 flex items-start gap-5">
+                <ShieldCheck size={28} className="text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="font-serif text-lg mb-2">Secure checkout by Razorpay</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Continue to pay with UPI, cards, netbanking, or wallets. You'll choose your preferred method in the next step.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -259,7 +226,7 @@ const CheckoutPage = () => {
                 className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
                 {processing && <Loader2 size={16} className="animate-spin" />}
-                {method === "cod" ? "Place Order" : `Pay ${formatINR(subtotal)}`}
+                Pay {formatINR(subtotal)}
               </button>
               <button
                 onClick={() => navigate("/cart")}
