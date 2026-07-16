@@ -130,7 +130,7 @@ const CheckoutPage = () => {
           address: customer?.location ?? "",
         },
         theme: { color: "#c9a24a" },
-        method: method === "upi" ? { upi: true } : undefined,
+        theme: { color: "#c9a24a" },
         handler: async (response: any) => {
           try {
             const { data: v, error: verr } = await supabase.functions.invoke("razorpay-verify", {
