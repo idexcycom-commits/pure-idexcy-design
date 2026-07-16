@@ -37,6 +37,7 @@ const CheckoutPage = () => {
   const { items, subtotal, clear } = useCart();
   const [method, setMethod] = useState<Method>("card");
   const [placed, setPlaced] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
