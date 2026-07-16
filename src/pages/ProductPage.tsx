@@ -23,7 +23,8 @@ const IMAGES = [
 const PRODUCT = {
   id: "idexcy-dark-monkfruit-90",
   name: "IDEXCY Dark Chocolate with Monk Fruit",
-  price: 499,
+  price: 359,
+  originalPrice: 499,
   image: frontImage,
 };
 
@@ -175,7 +176,7 @@ const ProductPage = () => {
                 onClick={handleAdd}
                 className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto"
               >
-                Add to Cart — ₹499 
+                Add to Cart — <span className="line-through opacity-60 mr-2">₹{PRODUCT.originalPrice}</span>₹{PRODUCT.price}
               </button>
             </div>
           </div>

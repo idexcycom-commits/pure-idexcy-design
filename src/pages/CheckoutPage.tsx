@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useLocation, Navigate } from "react-router-dom";
-import { CreditCard, Smartphone, Banknote, Check } from "lucide-react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { CreditCard, Smartphone, Banknote, Check, Loader2 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import type { CustomerDetails } from "./CartPage";
+
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
@@ -10,15 +18,26 @@ const formatINR = (n: number) =>
 type Method = "card" | "upi" | "cod";
 
 const methods: { id: Method; label: string; desc: string; Icon: typeof CreditCard }[] = [
-  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay", Icon: CreditCard },
-  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm", Icon: Smartphone },
+  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay — via Razorpay", Icon: CreditCard },
+  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm — via Razorpay", Icon: Smartphone },
   { id: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives", Icon: Banknote },
 ];
+
+const loadRazorpay = () =>
+  new Promise<boolean>((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
 
 const CheckoutPage = () => {
   const { items, subtotal, clear } = useCart();
   const [method, setMethod] = useState<Method>("card");
   const [placed, setPlaced] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -79,9 +98,83 @@ const CheckoutPage = () => {
     );
   }
 
-  const placeOrder = () => {
-    clear();
-    setPlaced(true);
+  const placeOrder = async () => {
+    if (processing) return;
+
+    // Cash on Delivery — skip payment gateway
+    if (method === "cod") {
+      clear();
+      setPlaced(true);
+      return;
+    }
+
+    setProcessing(true);
+    try {
+      const ok = await loadRazorpay();
+      if (!ok) throw new Error("Failed to load Razorpay");
+
+      const { data, error } = await supabase.functions.invoke("razorpay-create-order", {
+        body: {
+          amount: subtotal,
+          currency: "INR",
+          receipt: `idexcy_${Date.now()}`,
+          notes: {
+            customer_name: customer?.name ?? "",
+            customer_email: customer?.email ?? "",
+            customer_phone: customer?.phone ?? "",
+          },
+        },
+      });
+      if (error) throw error;
+      const { order, keyId } = data as { order: any; keyId: string };
+
+      const rzp = new window.Razorpay({
+        key: keyId,
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.id,
+        name: "IDEXCY",
+        description: "Dark Chocolate with Monk Fruit",
+        prefill: {
+          name: customer?.name,
+          email: customer?.email,
+          contact: customer?.phone,
+        },
+        notes: {
+          address: customer?.location ?? "",
+        },
+        theme: { color: "#c9a24a" },
+        method: method === "upi" ? { upi: true } : undefined,
+        handler: async (response: any) => {
+          try {
+            const { data: v, error: verr } = await supabase.functions.invoke("razorpay-verify", {
+              body: response,
+            });
+            if (verr || !v?.valid) throw new Error("Signature verification failed");
+            clear();
+            setPlaced(true);
+          } catch (e) {
+            console.error(e);
+            toast.error("Payment verification failed. Please contact support.");
+          } finally {
+            setProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setProcessing(false),
+        },
+      });
+      rzp.on("payment.failed", (resp: any) => {
+        console.error(resp?.error);
+        toast.error(resp?.error?.description ?? "Payment failed");
+        setProcessing(false);
+      });
+      rzp.open();
+    } catch (e: any) {
+      console.error(e);
+      toast.error(e?.message ?? "Could not start payment");
+      setProcessing(false);
+    }
   };
 
   return (
@@ -162,9 +255,11 @@ const CheckoutPage = () => {
 
               <button
                 onClick={placeOrder}
-                className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
+                disabled={processing}
+                className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
-                Place Order
+                {processing && <Loader2 size={16} className="animate-spin" />}
+                {method === "cod" ? "Place Order" : `Pay ${formatINR(subtotal)}`}
               </button>
               <button
                 onClick={() => navigate("/cart")}
