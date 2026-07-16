@@ -15,13 +15,6 @@ declare global {
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
-type Method = "card" | "upi" | "cod";
-
-const methods: { id: Method; label: string; desc: string; Icon: typeof CreditCard }[] = [
-  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay — via Razorpay", Icon: CreditCard },
-  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm — via Razorpay", Icon: Smartphone },
-  { id: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives", Icon: Banknote },
-];
 
 const loadRazorpay = () =>
   new Promise<boolean>((resolve) => {
