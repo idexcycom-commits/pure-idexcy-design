@@ -170,35 +170,17 @@ const CheckoutPage = () => {
           <h1 className="text-4xl md:text-5xl font-serif mb-12">Checkout</h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Payment selection */}
+            {/* Payment notice */}
             <div className="lg:col-span-2">
-              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Payment Method</h2>
-              <div className="space-y-4">
-                {methods.map(({ id, label, desc, Icon }) => {
-                  const active = method === id;
-                  return (
-                    <button
-                      key={id}
-                      onClick={() => setMethod(id)}
-                      className={`w-full flex items-center gap-5 p-6 border text-left transition-all ${
-                        active
-                          ? "border-primary ring-1 ring-primary"
-                          : "border-border hover:border-primary/40"
-                      }`}
-                    >
-                      <Icon size={24} className={active ? "text-primary" : "text-muted-foreground"} />
-                      <div className="flex-1">
-                        <p className="font-serif text-lg">{label}</p>
-                        <p className="text-sm text-muted-foreground">{desc}</p>
-                      </div>
-                      <span
-                        className={`w-4 h-4 rounded-full border ${
-                          active ? "border-primary bg-gold-gradient" : "border-border"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
+              <h2 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-6">Payment</h2>
+              <div className="border border-border p-8 flex items-start gap-5">
+                <ShieldCheck size={28} className="text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="font-serif text-lg mb-2">Secure checkout by Razorpay</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Continue to pay with UPI, cards, netbanking, or wallets. You'll choose your preferred method in the next step.
+                  </p>
+                </div>
               </div>
             </div>
 
