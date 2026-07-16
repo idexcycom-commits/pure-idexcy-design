@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useLocation, Navigate } from "react-router-dom";
-import { CreditCard, Smartphone, Banknote, Check } from "lucide-react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { CreditCard, Smartphone, Banknote, Check, Loader2 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import type { CustomerDetails } from "./CartPage";
+
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
@@ -10,10 +18,20 @@ const formatINR = (n: number) =>
 type Method = "card" | "upi" | "cod";
 
 const methods: { id: Method; label: string; desc: string; Icon: typeof CreditCard }[] = [
-  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay", Icon: CreditCard },
-  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm", Icon: Smartphone },
+  { id: "card", label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex, Rupay — via Razorpay", Icon: CreditCard },
+  { id: "upi", label: "UPI", desc: "GPay, PhonePe, Paytm — via Razorpay", Icon: Smartphone },
   { id: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives", Icon: Banknote },
 ];
+
+const loadRazorpay = () =>
+  new Promise<boolean>((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
 
 const CheckoutPage = () => {
   const { items, subtotal, clear } = useCart();
