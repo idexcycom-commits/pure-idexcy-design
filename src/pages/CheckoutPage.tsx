@@ -226,7 +226,7 @@ const CheckoutPage = () => {
                 className="w-full mt-6 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm tracking-[0.2em] uppercase hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3"
               >
                 {processing && <Loader2 size={16} className="animate-spin" />}
-                {method === "cod" ? "Place Order" : `Pay ${formatINR(subtotal)}`}
+                Pay {formatINR(subtotal)}
               </button>
               <button
                 onClick={() => navigate("/cart")}
