@@ -93,12 +93,6 @@ const CheckoutPage = () => {
   const placeOrder = async () => {
     if (processing) return;
 
-    // Cash on Delivery — skip payment gateway
-    if (method === "cod") {
-      clear();
-      setPlaced(true);
-      return;
-    }
 
     setProcessing(true);
     try {
