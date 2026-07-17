@@ -33,10 +33,16 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-border text-center">
+        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground tracking-widest">
             © 2026 IDEXCY. All rights reserved.
           </p>
+          <Link
+            to="/admin"
+            className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-primary transition-colors"
+          >
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
