@@ -4,6 +4,7 @@ import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { addOrder } from "@/lib/adminStore";
 import type { CustomerDetails } from "./CartPage";
 
 declare global {
@@ -136,6 +137,25 @@ const CheckoutPage = () => {
               body: response,
             });
             if (verr || !v?.valid) throw new Error("Signature verification failed");
+            addOrder({
+              id: order.id,
+              createdAt: new Date().toISOString(),
+              customer: {
+                name: customer?.name ?? "",
+                email: customer?.email ?? "",
+                phone: customer?.phone ?? "",
+                location: customer?.location ?? "",
+              },
+              items: items.map((i) => ({
+                id: i.id,
+                name: i.name,
+                price: i.price,
+                quantity: i.quantity,
+              })),
+              total: subtotal,
+              status: "paid",
+              paymentId: response?.razorpay_payment_id,
+            });
             clear();
             setPlaced(true);
           } catch (e) {
