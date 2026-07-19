@@ -209,7 +209,6 @@ const CartPage = () => {
                     placeholder="700001"
                   />
                 </div>
-                </div>
               </div>
 
               <div className="mt-12 flex flex-col items-end gap-6">
