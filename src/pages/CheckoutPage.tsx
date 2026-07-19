@@ -34,6 +34,13 @@ const CheckoutPage = () => {
   const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/auth", { replace: true, state: { redirectTo: "/cart" } });
+    }
+  }, [user, navigate]);
 
   const [customer, setCustomer] = useState<CustomerDetails | null>(() => {
     const state = (location.state as { customer?: CustomerDetails } | null)?.customer;
