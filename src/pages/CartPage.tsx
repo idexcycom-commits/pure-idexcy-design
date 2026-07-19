@@ -19,6 +19,9 @@ const customerSchema = z.object({
     .max(20, "Phone number is too long")
     .regex(/^[0-9+\-\s()]+$/, "Invalid phone number"),
   location: z.string().trim().min(5, "Please enter a full delivery address").max(500),
+  city: z.string().trim().min(1, "City is required").max(100),
+  state: z.string().trim().min(1, "State is required").max(100),
+  pincode: z.string().trim().regex(/^[0-9]{4,10}$/, "Invalid pincode"),
 });
 
 export type CustomerDetails = z.infer<typeof customerSchema>;
@@ -39,6 +42,9 @@ const CartPage = () => {
       email: user?.email ?? "",
       phone: "",
       location: "",
+      city: "",
+      state: "",
+      pincode: "",
     };
   });
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerDetails, string>>>({});
@@ -49,6 +55,11 @@ const CartPage = () => {
   };
 
   const handleCheckout = () => {
+    if (!user) {
+      toast({ title: "Please log in", description: "You need to log in to place an order.", variant: "destructive" });
+      navigate("/auth", { state: { redirectTo: "/cart" } });
+      return;
+    }
     const parsed = customerSchema.safeParse(form);
     if (!parsed.success) {
       const fieldErrors: Partial<Record<keyof CustomerDetails, string>> = {};
@@ -168,14 +179,35 @@ const CartPage = () => {
                     <textarea
                       value={form.location}
                       onChange={(e) => update("location", e.target.value)}
-                      placeholder="House / flat, street, city, state, PIN code"
-                      rows={3}
+                      placeholder="House / flat, street"
+                      rows={2}
                       className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none"
                     />
                     {errors.location && (
                       <p className="text-xs text-destructive mt-2">{errors.location}</p>
                     )}
                   </div>
+                  <Field
+                    label="City"
+                    value={form.city}
+                    onChange={(v) => update("city", v)}
+                    error={errors.city}
+                    placeholder="City"
+                  />
+                  <Field
+                    label="State"
+                    value={form.state}
+                    onChange={(v) => update("state", v)}
+                    error={errors.state}
+                    placeholder="State"
+                  />
+                  <Field
+                    label="Pincode"
+                    value={form.pincode}
+                    onChange={(v) => update("pincode", v)}
+                    error={errors.pincode}
+                    placeholder="700001"
+                  />
                 </div>
               </div>
 

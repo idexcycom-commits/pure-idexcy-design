@@ -5,6 +5,7 @@ import { useCart } from "@/hooks/useCart";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { addOrder } from "@/lib/adminStore";
+import { useAuth } from "@/hooks/useAuth";
 import type { CustomerDetails } from "./CartPage";
 
 declare global {
@@ -33,6 +34,13 @@ const CheckoutPage = () => {
   const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/auth", { replace: true, state: { redirectTo: "/cart" } });
+    }
+  }, [user, navigate]);
 
   const [customer, setCustomer] = useState<CustomerDetails | null>(() => {
     const state = (location.state as { customer?: CustomerDetails } | null)?.customer;
@@ -137,6 +145,40 @@ const CheckoutPage = () => {
               body: response,
             });
             if (verr || !v?.valid) throw new Error("Signature verification failed");
+
+            // Push order to backend API
+            const orderPayload = {
+              userId: user?.id ?? 1,
+              razorpay: {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              },
+              customer: {
+                name: customer?.name ?? "",
+                email: customer?.email ?? "",
+                phone: customer?.phone ?? "",
+              },
+              shipping: {
+                address: customer?.location ?? "",
+                city: customer?.city ?? "",
+                state: customer?.state ?? "",
+                pincode: customer?.pincode ?? "",
+              },
+              items: items.map((i) => ({
+                productId: 1,
+                quantity: i.quantity,
+              })),
+            };
+
+            const { error: oerr } = await supabase.functions.invoke("orders-proxy", {
+              body: orderPayload,
+            });
+            if (oerr) {
+              console.error("orders-proxy error", oerr);
+              toast.error("Order saved locally but backend sync failed.");
+            }
+
             addOrder({
               id: order.id,
               createdAt: new Date().toISOString(),
@@ -144,7 +186,7 @@ const CheckoutPage = () => {
                 name: customer?.name ?? "",
                 email: customer?.email ?? "",
                 phone: customer?.phone ?? "",
-                location: customer?.location ?? "",
+                location: `${customer?.location ?? ""}, ${customer?.city ?? ""}, ${customer?.state ?? ""} - ${customer?.pincode ?? ""}`,
               },
               items: items.map((i) => ({
                 id: i.id,
