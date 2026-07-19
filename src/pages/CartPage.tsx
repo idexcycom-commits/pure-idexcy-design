@@ -55,6 +55,11 @@ const CartPage = () => {
   };
 
   const handleCheckout = () => {
+    if (!user) {
+      toast({ title: "Please log in", description: "You need to log in to place an order.", variant: "destructive" });
+      navigate("/auth", { state: { redirectTo: "/cart" } });
+      return;
+    }
     const parsed = customerSchema.safeParse(form);
     if (!parsed.success) {
       const fieldErrors: Partial<Record<keyof CustomerDetails, string>> = {};
