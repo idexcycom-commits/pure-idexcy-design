@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-
-const API_BASE = "https://d1-server.idexcy-com.workers.dev/api/admin";
+import { supabase } from "@/integrations/supabase/client";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -41,16 +40,23 @@ type ApiOrder = {
   items?: unknown;
 };
 
-async function fetchJson<T>(path: string): Promise<{ data: T | null; error: string | null }> {
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
+async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<{ data: T | null; error: string | null }> {
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
-      headers: { "Content-Type": "application/json" },
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-proxy?resource=${resource}`, {
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || json?.success === false) {
+    if (!res.ok || json?.ok === false) {
       return { data: null, error: json?.error || `Request failed (${res.status})` };
     }
-    return { data: json as T, error: null };
+    return { data: (json?.data ?? json) as T, error: null };
   } catch (e) {
     return { data: null, error: e instanceof Error ? e.message : "Network error" };
   }
@@ -67,9 +73,9 @@ const AdminPage = () => {
   const loadAll = async () => {
     setLoading(true);
     const [u, p, o] = await Promise.all([
-      fetchJson<{ users?: ApiUser[] }>("/users"),
-      fetchJson<{ products?: ApiProduct[] }>("/products"),
-      fetchJson<{ orders?: ApiOrder[] }>("/orders"),
+      fetchJson<{ users?: ApiUser[] }>("users"),
+      fetchJson<{ products?: ApiProduct[] }>("products"),
+      fetchJson<{ orders?: ApiOrder[] }>("orders"),
     ]);
     setUsers(u.data?.users ?? []);
     setProducts(p.data?.products ?? []);
