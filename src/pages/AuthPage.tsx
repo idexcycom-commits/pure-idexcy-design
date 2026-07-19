@@ -36,7 +36,7 @@ const AuthPage = () => {
         toast.success("Welcome back.");
         console.log("button pressed signin");
       }
-      navigate("/");
+      navigate(redirectTo);
     } catch (err: any) {
       toast.error(err.message ?? "Authentication failed");
     } finally {
