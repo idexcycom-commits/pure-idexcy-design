@@ -40,21 +40,16 @@ type ApiOrder = {
   items?: unknown;
 };
 
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
 async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<{ data: T | null; error: string | null }> {
   try {
-    const { data, error } = await supabase.functions.invoke("admin-proxy", {
-      method: "GET",
-      body: undefined as any,
-      // pass resource via query string
-      // @ts-expect-error - supabase-js supports this via headers workaround
-    });
-    // Fallback: use fetch directly to include query param
-    const url = `${(supabase as any).functions.url ?? ""}/admin-proxy?resource=${resource}`;
-    const res = await fetch(url, {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-proxy?resource=${resource}`, {
       headers: {
         "Content-Type": "application/json",
-        apikey: (supabase as any).supabaseKey,
-        Authorization: `Bearer ${(supabase as any).supabaseKey}`,
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
       },
     });
     const json = await res.json().catch(() => ({}));
@@ -78,9 +73,9 @@ const AdminPage = () => {
   const loadAll = async () => {
     setLoading(true);
     const [u, p, o] = await Promise.all([
-      fetchJson<{ users?: ApiUser[] }>("/users"),
-      fetchJson<{ products?: ApiProduct[] }>("/products"),
-      fetchJson<{ orders?: ApiOrder[] }>("/orders"),
+      fetchJson<{ users?: ApiUser[] }>("users"),
+      fetchJson<{ products?: ApiProduct[] }>("products"),
+      fetchJson<{ orders?: ApiOrder[] }>("orders"),
     ]);
     setUsers(u.data?.users ?? []);
     setProducts(p.data?.products ?? []);
