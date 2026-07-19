@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-
-const API_BASE = "https://d1-server.idexcy-com.workers.dev/api/admin";
+import { supabase } from "@/integrations/supabase/client";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -41,16 +40,28 @@ type ApiOrder = {
   items?: unknown;
 };
 
-async function fetchJson<T>(path: string): Promise<{ data: T | null; error: string | null }> {
+async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<{ data: T | null; error: string | null }> {
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
-      headers: { "Content-Type": "application/json" },
+    const { data, error } = await supabase.functions.invoke("admin-proxy", {
+      method: "GET",
+      body: undefined as any,
+      // pass resource via query string
+      // @ts-expect-error - supabase-js supports this via headers workaround
+    });
+    // Fallback: use fetch directly to include query param
+    const url = `${(supabase as any).functions.url ?? ""}/admin-proxy?resource=${resource}`;
+    const res = await fetch(url, {
+      headers: {
+        "Content-Type": "application/json",
+        apikey: (supabase as any).supabaseKey,
+        Authorization: `Bearer ${(supabase as any).supabaseKey}`,
+      },
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || json?.success === false) {
+    if (!res.ok || json?.ok === false) {
       return { data: null, error: json?.error || `Request failed (${res.status})` };
     }
-    return { data: json as T, error: null };
+    return { data: (json?.data ?? json) as T, error: null };
   } catch (e) {
     return { data: null, error: e instanceof Error ? e.message : "Network error" };
   }
