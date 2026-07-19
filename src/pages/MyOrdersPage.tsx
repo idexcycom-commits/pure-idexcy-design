@@ -9,43 +9,20 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(n) || 0);
 
-type OrderItem = {
-  productId?: number | string;
-  product_id?: number | string;
-  name?: string;
-  quantity?: number;
-  price?: number;
-};
-
 type Order = {
   id: number | string;
   created_at?: string;
-  createdAt?: string;
-  total?: number;
   amount?: number;
-  status?: string;
-  razorpay_order_id?: string;
-  razorpay_payment_id?: string;
-  customer_name?: string;
-  customer_email?: string;
-  customer_phone?: string;
-  shipping_address?: string;
-  shipping_city?: string;
-  shipping_state?: string;
-  shipping_pincode?: string;
-  address?: string;
-  city?: string;
-  state?: string;
-  pincode?: string;
-  items?: OrderItem[] | string;
+  payment_status?: string;
+  order_status?: string;
 };
 
-const parseItems = (items: Order["items"]): OrderItem[] => {
-  if (!items) return [];
-  if (typeof items === "string") {
-    try { return JSON.parse(items); } catch { return []; }
-  }
-  return items;
+const statusTone = (s?: string) => {
+  const v = (s || "").toLowerCase();
+  if (v === "paid" || v === "completed" || v === "delivered") return "text-emerald-500";
+  if (v === "pending") return "text-amber-500";
+  if (v === "failed" || v === "cancelled") return "text-destructive";
+  return "text-muted-foreground";
 };
 
 const MyOrdersPage = () => {
@@ -55,13 +32,13 @@ const MyOrdersPage = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user?.id) return;
     (async () => {
       setLoading(true);
       setError(null);
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/functions/v1/orders-proxy?userId=${encodeURIComponent(String(user.id ?? ""))}`,
+          `${SUPABASE_URL}/functions/v1/orders-proxy?userId=${encodeURIComponent(String(user.id))}`,
           {
             headers: {
               apikey: SUPABASE_KEY,
@@ -82,7 +59,7 @@ const MyOrdersPage = () => {
         setLoading(false);
       }
     })();
-  }, [user]);
+  }, [user?.id]);
 
   if (authLoading) return null;
   if (!user) return <Navigate to="/auth" state={{ redirectTo: "/orders" }} replace />;
@@ -124,12 +101,7 @@ const MyOrdersPage = () => {
           {!loading && !error && orders.length > 0 && (
             <div className="space-y-6">
               {orders.map((o) => {
-                const items = parseItems(o.items);
-                const date = o.created_at ?? o.createdAt;
-                const total = Number(o.total ?? o.amount ?? 0);
-                const address = [o.shipping_address ?? o.address, o.shipping_city ?? o.city, o.shipping_state ?? o.state, o.shipping_pincode ?? o.pincode]
-                  .filter(Boolean)
-                  .join(", ");
+                const total = Number(o.amount ?? 0);
                 return (
                   <div key={String(o.id)} className="border border-border p-6">
                     <div className="flex flex-wrap justify-between gap-4 mb-4">
@@ -139,40 +111,25 @@ const MyOrdersPage = () => {
                       </div>
                       <div className="text-right">
                         <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">
-                          {date ? new Date(date).toLocaleString() : "—"}
+                          {o.created_at ? new Date(o.created_at.replace(" ", "T") + "Z").toLocaleString() : "—"}
                         </p>
                         <p className="font-serif text-xl text-gold-gradient">{formatINR(total)}</p>
                       </div>
                     </div>
 
-                    <div className="border-t border-border pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div className="border-t border-border pt-4 grid grid-cols-2 gap-4 text-sm">
                       <div>
-                        <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">Items</p>
-                        {items.length === 0 ? (
-                          <p className="text-muted-foreground">—</p>
-                        ) : (
-                          <ul className="space-y-1">
-                            {items.map((it, i) => (
-                              <li key={i} className="text-muted-foreground">
-                                {(it.name ?? `Product #${it.productId ?? it.product_id ?? ""}`)} × {it.quantity ?? 1}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                        <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-1">Payment</p>
+                        <p className={`tracking-[0.15em] uppercase text-xs ${statusTone(o.payment_status)}`}>
+                          {o.payment_status ?? "—"}
+                        </p>
                       </div>
                       <div>
-                        <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">Delivery</p>
-                        <p className="text-muted-foreground">{o.customer_name ?? "—"}</p>
-                        <p className="text-muted-foreground">{o.customer_phone ?? ""}</p>
-                        <p className="text-muted-foreground">{address || "—"}</p>
+                        <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-1">Order</p>
+                        <p className={`tracking-[0.15em] uppercase text-xs ${statusTone(o.order_status)}`}>
+                          {o.order_status ?? "—"}
+                        </p>
                       </div>
-                    </div>
-
-                    <div className="border-t border-border mt-4 pt-4 flex flex-wrap justify-between gap-4 text-xs text-muted-foreground">
-                      <span className="tracking-[0.2em] uppercase">Status: {o.status ?? "paid"}</span>
-                      {o.razorpay_payment_id && (
-                        <span className="font-mono">Payment: {o.razorpay_payment_id}</span>
-                      )}
                     </div>
                   </div>
                 );
