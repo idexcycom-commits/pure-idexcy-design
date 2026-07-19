@@ -6,6 +6,24 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
+    if (req.method === 'GET') {
+      const url = new URL(req.url)
+      const userId = url.searchParams.get('userId')
+      const target = userId ? `${API_URL}?userId=${encodeURIComponent(userId)}` : API_URL
+      const upstream = await fetch(target)
+      const text = await upstream.text()
+      let data: any = {}
+      try { data = text ? JSON.parse(text) : {} } catch { data = { message: text } }
+      if (!upstream.ok) {
+        return new Response(JSON.stringify({ ok: false, error: data?.error || data?.message || `Request failed (${upstream.status})`, data }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+      return new Response(JSON.stringify({ ok: true, data }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     const body = await req.json()
     const upstream = await fetch(API_URL, {
       method: 'POST',
