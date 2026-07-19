@@ -42,6 +42,9 @@ const CartPage = () => {
       email: user?.email ?? "",
       phone: "",
       location: "",
+      city: "",
+      state: "",
+      pincode: "",
     };
   });
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerDetails, string>>>({});
