@@ -19,6 +19,9 @@ const customerSchema = z.object({
     .max(20, "Phone number is too long")
     .regex(/^[0-9+\-\s()]+$/, "Invalid phone number"),
   location: z.string().trim().min(5, "Please enter a full delivery address").max(500),
+  city: z.string().trim().min(1, "City is required").max(100),
+  state: z.string().trim().min(1, "State is required").max(100),
+  pincode: z.string().trim().regex(/^[0-9]{4,10}$/, "Invalid pincode"),
 });
 
 export type CustomerDetails = z.infer<typeof customerSchema>;
