@@ -179,14 +179,36 @@ const CartPage = () => {
                     <textarea
                       value={form.location}
                       onChange={(e) => update("location", e.target.value)}
-                      placeholder="House / flat, street, city, state, PIN code"
-                      rows={3}
+                      placeholder="House / flat, street"
+                      rows={2}
                       className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none"
                     />
                     {errors.location && (
                       <p className="text-xs text-destructive mt-2">{errors.location}</p>
                     )}
                   </div>
+                  <Field
+                    label="City"
+                    value={form.city}
+                    onChange={(v) => update("city", v)}
+                    error={errors.city}
+                    placeholder="City"
+                  />
+                  <Field
+                    label="State"
+                    value={form.state}
+                    onChange={(v) => update("state", v)}
+                    error={errors.state}
+                    placeholder="State"
+                  />
+                  <Field
+                    label="Pincode"
+                    value={form.pincode}
+                    onChange={(v) => update("pincode", v)}
+                    error={errors.pincode}
+                    placeholder="700001"
+                  />
+                </div>
                 </div>
               </div>
 
