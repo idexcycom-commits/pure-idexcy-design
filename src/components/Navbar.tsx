@@ -41,6 +41,14 @@ const Navbar = () => {
               </Link>
             ))}
             <CartIcon />
+            {user && (
+              <Link
+                to="/orders"
+                className={linkClass(location.pathname === "/orders")}
+              >
+                My Orders
+              </Link>
+            )}
             <Link
               to={user ? "/profile" : "/auth"}
               className={linkClass(
@@ -80,6 +88,15 @@ const Navbar = () => {
             <div className="block py-3">
               <CartIcon onClick={() => setIsOpen(false)} />
             </div>
+            {user && (
+              <Link
+                to="/orders"
+                onClick={() => setIsOpen(false)}
+                className={`block py-3 ${linkClass(location.pathname === "/orders")}`}
+              >
+                My Orders
+              </Link>
+            )}
             <Link
               to={user ? "/profile" : "/auth"}
               onClick={() => setIsOpen(false)}
