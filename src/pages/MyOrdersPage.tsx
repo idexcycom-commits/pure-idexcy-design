@@ -32,6 +32,7 @@ const MyOrdersPage = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Order | null>(null);
 
   useEffect(() => {
     if (!user?.id) return;
