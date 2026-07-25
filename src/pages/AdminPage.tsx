@@ -71,6 +71,7 @@ const AdminPage = () => {
   const [orders, setOrders] = useState<ApiOrder[]>([]);
   const [errors, setErrors] = useState<{ users?: string; products?: string; orders?: string }>({});
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState<ApiOrder | null>(null);
 
   const loadAll = async () => {
     setLoading(true);
