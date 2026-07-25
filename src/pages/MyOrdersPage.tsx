@@ -106,7 +106,12 @@ const MyOrdersPage = () => {
               {orders.map((o) => {
                 const total = Number(o.amount ?? 0);
                 return (
-                  <div key={String(o.id)} className="border border-border p-6">
+                  <button
+                    key={String(o.id)}
+                    type="button"
+                    onClick={() => setSelected(o)}
+                    className="w-full text-left border border-border p-6 hover:border-primary transition-colors"
+                  >
                     <div className="flex flex-wrap justify-between gap-4 mb-4">
                       <div>
                         <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">Order</p>
@@ -134,7 +139,8 @@ const MyOrdersPage = () => {
                         </p>
                       </div>
                     </div>
-                  </div>
+                    <p className="mt-4 text-xs tracking-[0.2em] uppercase text-primary">View Details →</p>
+                  </button>
                 );
               })}
             </div>
