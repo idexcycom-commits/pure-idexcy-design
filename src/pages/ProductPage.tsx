@@ -173,7 +173,7 @@ const ProductPage = () => {
 
               {/* Price & Discount */}
               <div className="mb-6 flex items-center gap-5">
-                <div className="h-20 w-20 rounded-full bg-gold-gradient text-primary-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-primary/20">
+                <div className="h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20">
                   <span className="text-xl font-bold font-serif leading-none">28%</span>
                   <span className="text-[10px] uppercase tracking-wider font-medium">Discount</span>
                 </div>
