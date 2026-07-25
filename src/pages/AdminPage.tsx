@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import OrderDetails from "@/components/OrderDetails";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -69,6 +71,7 @@ const AdminPage = () => {
   const [orders, setOrders] = useState<ApiOrder[]>([]);
   const [errors, setErrors] = useState<{ users?: string; products?: string; orders?: string }>({});
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState<ApiOrder | null>(null);
 
   const loadAll = async () => {
     setLoading(true);
@@ -230,7 +233,11 @@ const AdminPage = () => {
                 </thead>
                 <tbody>
                   {orders.map((o) => (
-                    <tr key={String(o.id)} className="border-t border-border">
+                    <tr
+                      key={String(o.id)}
+                      onClick={() => setSelectedOrder(o)}
+                      className="border-t border-border cursor-pointer hover:bg-secondary/50"
+                    >
                       <td className="px-4 py-3 font-mono text-xs">{o.id}</td>
                       <td className="px-4 py-3 text-muted-foreground">
                         {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
@@ -241,9 +248,9 @@ const AdminPage = () => {
                           <div className="text-xs text-muted-foreground">{o.customer_email}</div>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right">{formatINR(Number(o.total) || 0)}</td>
+                      <td className="px-4 py-3 text-right">{formatINR(Number((o as any).amount ?? o.total) || 0)}</td>
                       <td className="px-4 py-3 text-xs uppercase tracking-widest text-muted-foreground">
-                        {o.status ?? "—"}
+                        {o.status ?? (o as any).order_status ?? "—"}
                       </td>
                     </tr>
                   ))}
@@ -253,6 +260,15 @@ const AdminPage = () => {
           )}
         </div>
       </section>
+
+      <Dialog open={!!selectedOrder} onOpenChange={(o) => !o && setSelectedOrder(null)}>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl">Order Details</DialogTitle>
+          </DialogHeader>
+          {selectedOrder && <OrderDetails order={selectedOrder as any} />}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 };

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { Loader2, Package } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import OrderDetails from "@/components/OrderDetails";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
@@ -30,6 +32,7 @@ const MyOrdersPage = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Order | null>(null);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -103,7 +106,12 @@ const MyOrdersPage = () => {
               {orders.map((o) => {
                 const total = Number(o.amount ?? 0);
                 return (
-                  <div key={String(o.id)} className="border border-border p-6">
+                  <button
+                    key={String(o.id)}
+                    type="button"
+                    onClick={() => setSelected(o)}
+                    className="w-full text-left border border-border p-6 hover:border-primary transition-colors"
+                  >
                     <div className="flex flex-wrap justify-between gap-4 mb-4">
                       <div>
                         <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">Order</p>
@@ -131,13 +139,23 @@ const MyOrdersPage = () => {
                         </p>
                       </div>
                     </div>
-                  </div>
+                    <p className="mt-4 text-xs tracking-[0.2em] uppercase text-primary">View Details →</p>
+                  </button>
                 );
               })}
             </div>
           )}
         </div>
       </section>
+
+      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl">Order Details</DialogTitle>
+          </DialogHeader>
+          {selected && <OrderDetails order={selected} />}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 };
