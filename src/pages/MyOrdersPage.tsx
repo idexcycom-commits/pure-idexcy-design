@@ -147,6 +147,15 @@ const MyOrdersPage = () => {
           )}
         </div>
       </section>
+
+      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl">Order Details</DialogTitle>
+          </DialogHeader>
+          {selected && <OrderDetails order={selected} />}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 };
