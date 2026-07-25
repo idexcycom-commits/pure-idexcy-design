@@ -260,6 +260,15 @@ const AdminPage = () => {
           )}
         </div>
       </section>
+
+      <Dialog open={!!selectedOrder} onOpenChange={(o) => !o && setSelectedOrder(null)}>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl">Order Details</DialogTitle>
+          </DialogHeader>
+          {selectedOrder && <OrderDetails order={selectedOrder as any} />}
+        </DialogContent>
+      </Dialog>
     </main>
   );
 };
