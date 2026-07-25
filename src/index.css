@@ -89,6 +89,19 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, hsl(38, 72%, 50%), transparent);
   }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 3s ease-in-out infinite;
+  }
+
+  @keyframes slow-zoom {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
 }
 
 html {
