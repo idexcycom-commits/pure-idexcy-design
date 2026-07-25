@@ -171,12 +171,27 @@ const ProductPage = () => {
                 )}
               </div>
 
+              {/* Price & Discount */}
+              <div className="mb-6 flex items-center gap-5">
+                <div className="h-20 w-20 rounded-full bg-gold-gradient text-primary-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-primary/20">
+                  <span className="text-xl font-bold font-serif leading-none">28%</span>
+                  <span className="text-[10px] uppercase tracking-wider font-medium">Discount</span>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Limited Offer</p>
+                  <p className="text-2xl md:text-3xl font-serif text-foreground">
+                    <span className="line-through opacity-50 text-muted-foreground mr-2 text-lg">₹{PRODUCT.originalPrice}</span>
+                    ₹{PRODUCT.price}
+                  </p>
+                </div>
+              </div>
+
               {/* CTA */}
               <button
                 onClick={handleAdd}
                 className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto"
               >
-                Add to Cart — <span className="line-through opacity-60 mr-2">₹{PRODUCT.originalPrice}</span>₹{PRODUCT.price}
+                Add to Cart
               </button>
             </div>
           </div>
