@@ -1,3 +1,9 @@
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -6,6 +12,7 @@ const formatINR = (n: number) =>
   }).format(Number(n) || 0);
 
 type AnyOrder = Record<string, any>;
+
 
 const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
   <div className="flex justify-between gap-6 py-2 border-b border-border last:border-0">
