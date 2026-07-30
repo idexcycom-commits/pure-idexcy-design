@@ -1,3 +1,9 @@
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -6,6 +12,7 @@ const formatINR = (n: number) =>
   }).format(Number(n) || 0);
 
 type AnyOrder = Record<string, any>;
+
 
 const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
   <div className="flex justify-between gap-6 py-2 border-b border-border last:border-0">
@@ -31,7 +38,42 @@ const parseMaybeJson = (v: any) => {
   }
 };
 
-const OrderDetails = ({ order }: { order: AnyOrder }) => {
+const OrderDetails = ({ order: initialOrder }: { order: AnyOrder }) => {
+  const [order, setOrder] = useState<AnyOrder>(initialOrder);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setOrder(initialOrder);
+    const id = initialOrder?.id;
+    if (id === undefined || id === null) return;
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/functions/v1/orders-proxy?orderId=${encodeURIComponent(String(id))}`,
+          { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
+        );
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json?.ok === false) throw new Error(json?.error || `Request failed (${res.status})`);
+        const data = json?.data ?? json;
+        const full = data?.order ?? (Array.isArray(data) ? data[0] : data);
+        if (!cancelled && full && typeof full === "object") {
+          setOrder({ ...initialOrder, ...full });
+        }
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load order details");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [initialOrder]);
+
   const customer = parseMaybeJson(order.customer) ?? {
     name: order.customer_name,
     email: order.customer_email,
@@ -56,7 +98,16 @@ const OrderDetails = ({ order }: { order: AnyOrder }) => {
 
   return (
     <div className="space-y-5">
+      {loading && (
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Loader2 size={14} className="animate-spin" /> Loading full details…
+        </div>
+      )}
+      {error && (
+        <p className="text-xs text-destructive break-all">{error}</p>
+      )}
       <Section title="Order">
+
         <Row label="Order ID" value={<span className="font-mono">#{order.id}</span>} />
         <Row
           label="Date"

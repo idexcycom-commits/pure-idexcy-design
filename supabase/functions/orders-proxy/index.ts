@@ -9,7 +9,12 @@ Deno.serve(async (req) => {
     if (req.method === 'GET') {
       const url = new URL(req.url)
       const userId = url.searchParams.get('userId')
-      const target = userId ? `${API_URL}?userId=${encodeURIComponent(userId)}` : API_URL
+      const orderId = url.searchParams.get('orderId')
+      const target = orderId
+        ? `${API_URL}/${encodeURIComponent(orderId)}`
+        : userId
+        ? `${API_URL}?userId=${encodeURIComponent(userId)}`
+        : API_URL
       const upstream = await fetch(target)
       const text = await upstream.text()
       let data: any = {}
