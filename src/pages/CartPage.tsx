@@ -247,6 +247,8 @@ const Field = ({
   error,
   type = "text",
   placeholder,
+  readOnly,
+  hint,
 }: {
   label: string;
   value: string;
@@ -254,6 +256,8 @@ const Field = ({
   error?: string;
   type?: string;
   placeholder?: string;
+  readOnly?: boolean;
+  hint?: string;
 }) => (
   <div>
     <label className="block text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">
@@ -264,8 +268,12 @@ const Field = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+      readOnly={readOnly}
+      className={`w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors ${
+        readOnly ? "text-muted-foreground cursor-not-allowed" : ""
+      }`}
     />
+    {hint && <p className="text-xs text-muted-foreground mt-2">{hint}</p>}
     {error && <p className="text-xs text-destructive mt-2">{error}</p>}
   </div>
 );
