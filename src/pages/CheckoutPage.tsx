@@ -69,8 +69,22 @@ const CheckoutPage = () => {
             </div>
             <div className="divider-gold mx-auto mb-6" />
             <h1 className="text-4xl md:text-5xl font-serif mb-6">Order Placed</h1>
-            <p className="text-muted-foreground text-lg mb-10">
+            {placedOrderId && (
+              <div className="border border-border p-6 mb-8 inline-block">
+                <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">Order ID</p>
+                <p className="font-serif text-xl text-gold-gradient break-all">{placedOrderId}</p>
+              </div>
+            )}
+            <p className="text-muted-foreground text-lg mb-4">
               Thank you. Your order has been received and is being prepared with care.
+            </p>
+            <p className="text-muted-foreground mb-10">
+              You will receive an email on this order for dispatch confirmation. For any update on your
+              order, reach out to{" "}
+              <a href="mailto:idexcy.com@gmail.com" className="text-primary hover:opacity-80">
+                idexcy.com@gmail.com
+              </a>
+              .
             </p>
             <Link
               to="/"
