@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 const ProfilePage = () => {
   const { user, loading, signOut } = useAuth();
-  const [displayName, setDisplayName] = useState(user?.name ?? "");
 
   if (loading) return null;
   if (!user) return <Navigate to="/auth" replace />;
@@ -25,12 +23,32 @@ const ProfilePage = () => {
               </label>
               <input
                 type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full bg-transparent border border-border focus:border-primary outline-none px-4 py-3 text-foreground transition-colors"
+                value={user.name ?? ""}
+                readOnly
+                className="w-full bg-transparent border border-border outline-none px-4 py-3 text-muted-foreground cursor-not-allowed"
                 placeholder="Your name"
               />
             </div>
+
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-muted-foreground mb-3">
+                Email
+              </label>
+              <input
+                type="email"
+                value={user.email}
+                readOnly
+                className="w-full bg-transparent border border-border outline-none px-4 py-3 text-muted-foreground cursor-not-allowed"
+              />
+            </div>
+
+            <p className="text-sm text-muted-foreground">
+              To change your user details, write to{" "}
+              <a href="mailto:idexcy.com@gmail.com" className="text-primary hover:opacity-80">
+                idexcy.com@gmail.com
+              </a>
+              .
+            </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <button
@@ -41,6 +59,11 @@ const ProfilePage = () => {
               </button>
             </div>
           </div>
+        </div>
+      </section>
+    </main>
+  );
+};
         </div>
       </section>
     </main>
