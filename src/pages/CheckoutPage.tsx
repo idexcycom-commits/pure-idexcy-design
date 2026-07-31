@@ -214,6 +214,8 @@ const CheckoutPage = () => {
               paymentId: response?.razorpay_payment_id,
             });
             clear();
+            setPlacedOrderId(order.id);
+            toast.success(`Order placed — ${order.id}`);
             setPlaced(true);
           } catch (e) {
             console.error(e);
