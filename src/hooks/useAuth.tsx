@@ -20,7 +20,8 @@ type AuthCtx = {
   token: string | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (name: string, email: string, password: string) => Promise<void>;
+  signUp: (name: string, email: string, password: string) => Promise<{ needsVerification: boolean }>;
+  verifyEmail: (email: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -29,7 +30,8 @@ const Ctx = createContext<AuthCtx>({
   token: null,
   loading: true,
   signIn: async () => {},
-  signUp: async () => {},
+  signUp: async () => ({ needsVerification: true }),
+  verifyEmail: async () => {},
   signOut: async () => {},
 });
 
@@ -80,7 +82,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUp = async (name: string, email: string, password: string) => {
     const data = await callAuthApi({ action: "register", name, email, password });
-    const u: AuthUser = data.user ?? { name, email };
+    // Server sends an OTP to the email — do not sign the user in yet.
+    if (data?.verified === true && data?.token) {
+      persist(data.user ?? { name, email }, data.token);
+      return { needsVerification: false };
+    }
+    return { needsVerification: true };
+  };
+
+  const verifyEmail = async (email: string, code: string) => {
+    const data = await callAuthApi({ action: "verify-email", email, code });
+    const u: AuthUser = data.user ?? { email };
     persist(u, data.token);
   };
 
@@ -91,7 +103,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <Ctx.Provider value={{ user, token, loading, signIn, signUp, signOut }}>
+    <Ctx.Provider value={{ user, token, loading, signIn, signUp, verifyEmail, signOut }}>
       {children}
     </Ctx.Provider>
   );
