@@ -170,6 +170,8 @@ const CartPage = () => {
                     onChange={(v) => update("email", v)}
                     error={errors.email}
                     placeholder="you@example.com"
+                    readOnly
+                    hint="Linked to your account. To change it, email idexcy.com@gmail.com"
                   />
                   <Field
                     label="Phone Number"
