@@ -49,6 +49,13 @@ const CartPage = () => {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerDetails, string>>>({});
 
+  // Always keep the email locked to the logged-in account email
+  useEffect(() => {
+    if (user?.email && form.email !== user.email) {
+      setForm((f) => ({ ...f, email: user.email }));
+    }
+  }, [user?.email]);
+
   const update = (k: keyof CustomerDetails, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
