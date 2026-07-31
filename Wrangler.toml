@@ -1,5 +1,5 @@
 name = "idexcy"
-compatibility_date = "2026-07-13"
+compatibility_date = "2026-07-02"
 
 [assets]
 directory = "dist"
