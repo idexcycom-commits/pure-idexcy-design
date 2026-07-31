@@ -2,7 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 const API_BASE = 'https://d1-server.idexcy-com.workers.dev/api'
 
-type AuthAction = 'login' | 'register'
+type AuthAction = 'login' | 'register' | 'verify-email'
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -23,13 +23,15 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => null)
     const action = body?.action as AuthAction | undefined
 
-    if (action !== 'login' && action !== 'register') {
+    if (action !== 'login' && action !== 'register' && action !== 'verify-email') {
       return json({ ok: false, error: 'Invalid auth action' })
     }
 
     const payload = action === 'register'
       ? { name: body?.name, email: body?.email, password: body?.password }
-      : { email: body?.email, password: body?.password }
+      : action === 'verify-email'
+        ? { email: body?.email, code: body?.code }
+        : { email: body?.email, password: body?.password }
 
     const upstream = await fetch(`${API_BASE}/${action}`, {
       method: 'POST',
