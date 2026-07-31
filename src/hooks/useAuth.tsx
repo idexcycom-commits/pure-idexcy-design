@@ -20,7 +20,8 @@ type AuthCtx = {
   token: string | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (name: string, email: string, password: string) => Promise<void>;
+  signUp: (name: string, email: string, password: string) => Promise<{ needsVerification: boolean }>;
+  verifyEmail: (email: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -29,7 +30,8 @@ const Ctx = createContext<AuthCtx>({
   token: null,
   loading: true,
   signIn: async () => {},
-  signUp: async () => {},
+  signUp: async () => ({ needsVerification: true }),
+  verifyEmail: async () => {},
   signOut: async () => {},
 });
 
