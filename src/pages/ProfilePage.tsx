@@ -64,10 +64,5 @@ const ProfilePage = () => {
     </main>
   );
 };
-        </div>
-      </section>
-    </main>
-  );
-};
 
 export default ProfilePage;
