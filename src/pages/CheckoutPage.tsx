@@ -31,6 +31,7 @@ const loadRazorpay = () =>
 const CheckoutPage = () => {
   const { items, subtotal, clear } = useCart();
   const [placed, setPlaced] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
   const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
