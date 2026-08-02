@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const Footer = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.is_admin === true || user?.is_admin === 1 || user?.is_admin === "1";
+
   return (
     <footer className="bg-secondary border-t border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
