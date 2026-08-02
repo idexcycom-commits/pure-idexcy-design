@@ -66,6 +66,26 @@ async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<
   }
 }
 
+const ORDER_STATUSES = ["Received", "In Transit", "Delivered", "Unable to Reach"] as const;
+
+async function updateOrderStatus(id: string | number, order_status: string) {
+  const res = await fetch(
+    `${SUPABASE_URL}/functions/v1/admin-proxy?resource=orders&id=${encodeURIComponent(String(id))}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+      body: JSON.stringify({ order_status }),
+    }
+  );
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json?.ok === false) throw new Error(json?.error || `Request failed (${res.status})`);
+  return json;
+}
+
 const AdminPage = () => {
   const { user, loading: authLoading } = useAuth();
   const isAdmin =
