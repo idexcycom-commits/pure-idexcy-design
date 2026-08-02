@@ -23,16 +23,27 @@ const Footer = () => {
               <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
               <Link to="/product" className="text-sm text-muted-foreground hover:text-primary transition-colors">Product</Link>
               <Link to="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
-              <Link to="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </div>
           </div>
 
           <div>
             <h4 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Connect</h4>
             <div className="flex flex-col gap-3">
-              <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Instagram</a>
-              <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Twitter</a>
-              <a href="mailto:idexcy.com@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">idexcy.com@gmail.com</a>
+              <a
+                href="https://www.instagram.com/idexcy.co?igsh=ZjRqMGdobDhjdms1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                Instagram
+              </a>
+              <a
+                href="mailto:idexcy.com@gmail.com?subject=IDEXCY%20Enquiry"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                idexcy.com@gmail.com
+              </a>
+
             </div>
           </div>
         </div>
