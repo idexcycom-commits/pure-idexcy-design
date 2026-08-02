@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import OrderDetails from "@/components/OrderDetails";
+import { useAuth } from "@/hooks/useAuth";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
