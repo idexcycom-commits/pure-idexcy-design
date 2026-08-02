@@ -13,7 +13,6 @@ const Navbar = () => {
     { to: "/", label: "Home" },
     { to: "/product", label: "Product" },
     { to: "/about", label: "About" },
-    { to: "/contact", label: "Contact" },
   ];
 
   const linkClass = (active: boolean) =>
