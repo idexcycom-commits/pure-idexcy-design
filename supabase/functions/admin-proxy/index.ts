@@ -15,10 +15,29 @@ Deno.serve(async (req) => {
       })
     }
 
-    const upstream = await fetch(`${API_BASE}/${resource}`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    })
+    let target = `${API_BASE}/${resource}`
+    let init: RequestInit = { method: 'GET', headers: { 'Content-Type': 'application/json' } }
+
+    if (req.method === 'PUT') {
+      const id = url.searchParams.get('id')
+      const body = await req.json().catch(() => ({}))
+      const status = (body as any)?.order_status
+      const VALID = ['Received', 'In Transit', 'Delivered', 'Unable to Reach']
+      if (!id || resource !== 'orders' || !VALID.includes(status)) {
+        return new Response(JSON.stringify({ ok: false, error: 'Invalid id or order_status' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+      target = `${API_BASE}/orders/${encodeURIComponent(id)}/status`
+      init = {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_status: status }),
+      }
+    }
+
+    const upstream = await fetch(target, init)
     const text = await upstream.text()
     let data: any = {}
     try { data = text ? JSON.parse(text) : {} } catch { data = { message: text } }
