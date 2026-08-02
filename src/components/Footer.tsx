@@ -52,12 +52,14 @@ const Footer = () => {
           <p className="text-xs text-muted-foreground tracking-widest">
             © 2026 IDEXCY. All rights reserved.
           </p>
-          <Link
-            to="/admin"
-            className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-primary transition-colors"
-          >
-            Admin
-          </Link>
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-primary transition-colors"
+            >
+              Admin
+            </Link>
+          )}
         </div>
       </div>
     </footer>
