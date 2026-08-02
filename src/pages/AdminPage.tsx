@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import OrderDetails from "@/components/OrderDetails";
+import { useAuth } from "@/hooks/useAuth";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -65,6 +67,9 @@ async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<
 }
 
 const AdminPage = () => {
+  const { user, loading: authLoading } = useAuth();
+  const isAdmin =
+    user?.is_admin === true || user?.is_admin === 1 || user?.is_admin === "1";
   const [tab, setTab] = useState<Tab>("overview");
   const [users, setUsers] = useState<ApiUser[]>([]);
   const [products, setProducts] = useState<ApiProduct[]>([]);
@@ -72,6 +77,7 @@ const AdminPage = () => {
   const [errors, setErrors] = useState<{ users?: string; products?: string; orders?: string }>({});
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<ApiOrder | null>(null);
+
 
   const loadAll = async () => {
     setLoading(true);
@@ -92,8 +98,8 @@ const AdminPage = () => {
   };
 
   useEffect(() => {
-    loadAll();
-  }, []);
+    if (isAdmin) loadAll();
+  }, [isAdmin]);
 
   const revenue = useMemo(
     () =>
@@ -102,6 +108,34 @@ const AdminPage = () => {
         .reduce((s, o) => s + (Number(o.total) || 0), 0),
     [orders]
   );
+
+  if (authLoading) {
+    return (
+      <main className="pt-20 min-h-screen px-6 py-24">
+        <p className="max-w-6xl mx-auto text-sm text-muted-foreground">Loading…</p>
+      </main>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <main className="pt-20 min-h-screen px-6 py-24">
+        <div className="max-w-md mx-auto text-center">
+          <div className="divider-gold mb-6" />
+          <h1 className="text-3xl font-serif mb-4">Restricted</h1>
+          <p className="text-sm text-muted-foreground mb-8">
+            This area is available to IDEXCY administrators only.
+          </p>
+          <Link
+            to="/"
+            className="inline-block text-xs tracking-[0.2em] uppercase border border-border px-6 py-3 hover:border-primary transition-colors"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="pt-20 min-h-screen">
