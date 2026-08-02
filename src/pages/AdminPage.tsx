@@ -97,6 +97,25 @@ const AdminPage = () => {
   const [errors, setErrors] = useState<{ users?: string; products?: string; orders?: string }>({});
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<ApiOrder | null>(null);
+  const [savingId, setSavingId] = useState<string | number | null>(null);
+
+  const handleStatusChange = async (id: string | number, status: string) => {
+    setSavingId(id);
+    const prev = orders;
+    setOrders((cur) =>
+      cur.map((o) => (o.id === id ? { ...o, order_status: status, status } : o))
+    );
+    try {
+      await updateOrderStatus(id, status);
+      toast.success(`Order #${id} marked "${status}"`);
+    } catch (e) {
+      setOrders(prev);
+      toast.error(e instanceof Error ? e.message : "Failed to update status");
+    } finally {
+      setSavingId(null);
+    }
+  };
+
 
 
   const loadAll = async () => {
