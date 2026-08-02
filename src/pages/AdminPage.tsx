@@ -303,8 +303,28 @@ const AdminPage = () => {
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">{formatINR(Number((o as any).amount ?? o.total) || 0)}</td>
-                      <td className="px-4 py-3 text-xs uppercase tracking-widest text-muted-foreground">
-                        {o.status ?? (o as any).order_status ?? "—"}
+                      <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                        <select
+                          value={
+                            ORDER_STATUSES.includes(
+                              ((o as any).order_status ?? o.status) as typeof ORDER_STATUSES[number]
+                            )
+                              ? ((o as any).order_status ?? o.status)
+                              : ""
+                          }
+                          disabled={savingId === o.id}
+                          onChange={(e) => handleStatusChange(o.id, e.target.value)}
+                          className="bg-background border border-border px-3 py-2 text-xs tracking-widest uppercase focus:outline-none focus:border-primary disabled:opacity-50"
+                        >
+                          <option value="" disabled>
+                            {o.status ?? (o as any).order_status ?? "—"}
+                          </option>
+                          {ORDER_STATUSES.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
                       </td>
                     </tr>
                   ))}
