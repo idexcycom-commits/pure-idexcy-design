@@ -67,6 +67,9 @@ async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<
 }
 
 const AdminPage = () => {
+  const { user, loading: authLoading } = useAuth();
+  const isAdmin =
+    user?.is_admin === true || user?.is_admin === 1 || user?.is_admin === "1";
   const [tab, setTab] = useState<Tab>("overview");
   const [users, setUsers] = useState<ApiUser[]>([]);
   const [products, setProducts] = useState<ApiProduct[]>([]);
@@ -74,6 +77,7 @@ const AdminPage = () => {
   const [errors, setErrors] = useState<{ users?: string; products?: string; orders?: string }>({});
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<ApiOrder | null>(null);
+
 
   const loadAll = async () => {
     setLoading(true);
