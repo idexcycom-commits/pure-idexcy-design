@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom";
-import heroBar from "@/assets/hero-bar.png.asset.json";
-import cacaoPod from "@/assets/cacao-pod-hands.png.asset.json";
-import cacaoBeans from "@/assets/cacao-beans.jpg.asset.json";
-import cacaoButter from "@/assets/cacao-butter.jpg.asset.json";
-import monkFruit from "@/assets/monk-fruit.jpg.asset.json";
-import chocolateTexture from "@/assets/chocolate-texture.jpg.asset.json";
+import heroBar from "@/assets/hero-bar.png";
+import cacaoPod from "@/assets/cacao-pod-hands.png";
+import cacaoBeans from "@/assets/cacao-beans.jpg";
+import cacaoButter from "@/assets/cacao-butter.jpg";
+import monkFruit from "@/assets/monk-fruit.jpg";
+import chocolateTexture from "@/assets/chocolate-texture.jpg";
 
 const claims = ["No Refined Sugar", "No Palm Oil", "No Fillers", "No Soy Lecithin"];
 
 const ingredients = [
   {
-    img: cacaoBeans.url,
+    img: cacaoBeans,
     name: "Real Cacao",
     desc: "Single-origin Indian cacao, rich in antioxidants and crafted for true taste.",
   },
   {
-    img: cacaoButter.url,
+    img: cacaoButter,
     name: "Pure Cacao Butter",
     desc: "The purest form of fat, extracted from cacao beans. No oils. No shortcuts.",
   },
   {
-    img: monkFruit.url,
+    img: monkFruit,
     name: "Monk Fruit Extract",
     desc: "A natural sweetener that doesn't spike your blood sugar.",
   },
@@ -32,7 +32,7 @@ const HomePage = () => {
       {/* Hero */}
       <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-secondary">
         <img
-          src={heroBar.url}
+          src={heroBar}
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
@@ -98,7 +98,7 @@ const HomePage = () => {
       <section className="grid grid-cols-1 lg:grid-cols-3 border-b border-border">
         <div className="relative min-h-[340px] lg:col-span-1">
           <img
-            src={cacaoPod.url}
+            src={cacaoPod}
             alt="Hands holding a cacao pod filled with beans"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
@@ -210,7 +210,7 @@ const HomePage = () => {
 
         <div className="relative min-h-[260px]">
           <img
-            src={chocolateTexture.url}
+            src={chocolateTexture}
             alt="Broken pieces of dark chocolate with cacao nibs"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
