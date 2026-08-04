@@ -1,121 +1,245 @@
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-chocolate.jpg";
+import heroBar from "@/assets/hero-bar.png.asset.json";
+import cacaoPod from "@/assets/cacao-pod-hands.png.asset.json";
+import cacaoBeans from "@/assets/cacao-beans.jpg.asset.json";
+import cacaoButter from "@/assets/cacao-butter.jpg.asset.json";
+import monkFruit from "@/assets/monk-fruit.jpg.asset.json";
+import chocolateTexture from "@/assets/chocolate-texture.jpg.asset.json";
+
+const claims = ["No Refined Sugar", "No Palm Oil", "No Fillers", "No Soy Lecithin"];
+
+const ingredients = [
+  {
+    img: cacaoBeans.url,
+    name: "Real Cacao",
+    desc: "Single-origin Indian cacao, rich in antioxidants and crafted for true taste.",
+  },
+  {
+    img: cacaoButter.url,
+    name: "Pure Cacao Butter",
+    desc: "The purest form of fat, extracted from cacao beans. No oils. No shortcuts.",
+  },
+  {
+    img: monkFruit.url,
+    name: "Monk Fruit Extract",
+    desc: "A natural sweetener that doesn't spike your blood sugar.",
+  },
+];
 
 const HomePage = () => {
   return (
     <main className="pt-20">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage})` }}
+      <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-secondary">
+        <img
+          src={heroBar.url}
+          alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
+          className="absolute inset-0 w-full h-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-background/70" />
-        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto animate-fade-in">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight mb-6">
-           
-            <span className="text-gold-gradient">Dark Chocolate.</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 font-body tracking-wide">
-            Pure Dark Chocolate with Monk Fruit. No refined sugar.
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-24">
+          <div className="max-w-xl animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] mb-5">
+              Crafted with
+              <br />
+              <em className="text-gold-gradient not-italic md:italic">Purpose.</em>
+            </h1>
+            <p className="text-xl md:text-2xl font-serif text-muted-foreground mb-8">
+              Idea that exceeds the cycle.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground mb-6">
+              We go beyond the cycle of compromise.
+              <br />
+              Real ingredients. Real impact.
+              <br />
+              Better for you. Better for the world.
+            </p>
+            <p className="text-sm text-foreground mb-10 flex items-start gap-3">
+              <span className="text-accent text-lg leading-none">✦</span>
+              <span>
+                Sweetened with
+                <br />
+                pure monk fruit extract.
+              </span>
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/product"
+                className="bg-gold-gradient text-primary-foreground px-9 py-3.5 text-xs tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
+              >
+                Shop Now
+              </Link>
+              <Link
+                to="/about"
+                className="border border-primary text-primary px-9 py-3.5 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                Our Story
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Claim strip */}
+      <section className="border-y border-border bg-background">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-wrap items-center gap-x-12 gap-y-4">
+          {claims.map((c) => (
+            <div key={c} className="flex items-center gap-3">
+              <span className="w-6 h-6 rounded-full border border-accent/60 flex items-center justify-center text-[10px] text-accent">
+                ✕
+              </span>
+              <span className="text-xs tracking-[0.1em] text-muted-foreground">{c}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Story / Mission / Vision */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 border-b border-border">
+        <div className="relative min-h-[340px] lg:col-span-1">
+          <img
+            src={cacaoPod.url}
+            alt="Hands holding a cacao pod filled with beans"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-background/70" />
+          <div className="relative z-10 p-10 lg:p-12">
+            <span className="text-accent text-xl">✦</span>
+            <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">Our Story</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+              IDEXCY was born from a simple belief — chocolate should be honest. So we crafted a
+              bar with just three real ingredients, nothing unnecessary. Because what you eat
+              matters. Always.
+            </p>
+            <Link to="/about" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
+              Read More →
+            </Link>
+          </div>
+        </div>
+
+        {[
+          {
+            title: "Our Mission",
+            body: "To create clean, honest chocolate that fuels modern lifestyles and respects the planet.",
+          },
+          {
+            title: "Our Vision",
+            body: "A world where better ingredients lead to better choices, breaking the cycle of compromise.",
+          },
+        ].map((item) => (
+          <div key={item.title} className="p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-border bg-background">
+            <span className="text-accent text-xl">✦</span>
+            <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">{item.title}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.body}</p>
+            <Link to="/about" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
+              Read More →
+            </Link>
+          </div>
+        ))}
+      </section>
+
+      {/* What goes in / what doesn't */}
+      <section className="bg-secondary py-20 lg:py-28 px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-14 lg:gap-20">
+          <div>
+            <h2 className="text-xs tracking-[0.25em] uppercase text-center lg:text-left mb-10">
+              What Goes Into IDEXCY
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+              {ingredients.map((i) => (
+                <div key={i.name}>
+                  <img
+                    src={i.img}
+                    alt={i.name}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover mb-5"
+                  />
+                  <h3 className="text-sm font-medium mb-2">{i.name}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{i.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:border-l lg:pl-16 border-border">
+            <h2 className="text-xs tracking-[0.25em] uppercase text-center mb-10">What Doesn't</h2>
+            <div className="grid grid-cols-2 gap-y-10 gap-x-6">
+              {claims.map((c) => (
+                <div key={c} className="flex flex-col items-center text-center gap-3">
+                  <span className="w-12 h-12 rounded-full border border-accent/60 flex items-center justify-center text-accent">
+                    ✕
+                  </span>
+                  <span className="text-xs text-muted-foreground">{c}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground text-center leading-relaxed mt-12">
+              That's not a marketing claim. That's the ingredient label.
+              <br />
+              IDEXCY — the only chocolate with nothing to hide.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Our chocolate */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 border-b border-border">
+        <div className="p-10 lg:p-14 bg-background">
+          <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Chocolate</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-8">
+            Crafted for those who read labels and choose better.
           </p>
           <Link
             to="/product"
-            className="inline-block bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity"
+            className="inline-block bg-gold-gradient text-primary-foreground px-8 py-3 text-xs tracking-[0.2em] uppercase hover:opacity-90 transition-opacity"
           >
-            Shop Now
+            Shop All
           </Link>
         </div>
-      </section>
 
-      {/* Why Monk Fruit */}
-      <section className="py-24 lg:py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="divider-gold mx-auto mb-8" />
-          <h2 className="text-3xl md:text-5xl font-serif mb-8">Why <span className="text-gold-gradient">Monk Fruit</span></h2>
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
-            Monk fruit is a natural sweetener with zero glycemic impact. No aftertaste. No chemicals. 
-            Just clean sweetness from a fruit used for centuries. We chose it because your body deserves better than refined sugar.
-          </p>
-        </div>
-      </section>
-
-      {/* Why Dark Chocolate */}
-      <section className="py-24 lg:py-32 px-6 bg-secondary">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="divider-gold mx-auto mb-8" />
-          <h2 className="text-3xl md:text-5xl font-serif mb-8">Why <span className="text-gold-gradient">Dark Chocolate</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-            {[
-              { title: "Antioxidants", desc: "Loaded with flavonoids that protect your cells." },
-              { title: "Heart Health", desc: "Supports healthy blood pressure and circulation." },
-              { title: "Mood Boost", desc: "Natural compounds that elevate your state of mind." },
-            ].map((item) => (
-              <div key={item.title} className="p-8 border border-border bg-card">
-                <h3 className="text-xl font-serif text-primary mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Promise */}
-      <section className="py-24 lg:py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="divider-gold mx-auto mb-8" />
-          <h2 className="text-3xl md:text-5xl font-serif mb-8">Our <span className="text-gold-gradient">Promise</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 text-left">
-            {[
-              "No refined sugar. Ever.",
-              "No preservatives or artificial flavors.",
-              "Small-batch crafted for quality.",
-              "Only clean, traceable ingredients.",
-            ].map((promise) => (
-              <div key={promise} className="flex items-start gap-4 p-6 border border-border bg-card">
-                <span className="text-primary text-lg mt-0.5">✦</span>
-                <p className="text-foreground">{promise}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Upcoming Products */}
-      <section className="py-24 lg:py-32 px-6 bg-secondary">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="divider-gold mx-auto mb-8" />
-          <h2 className="text-3xl md:text-5xl font-serif mb-8">Coming <span className="text-gold-gradient">Soon</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-            {[
-              { name: "85% Ultra Dark", note: "For the purists." },
-              { name: "Almond & Sea Salt", note: "Crunchy. Bold." },
-              { name: "Espresso Infused", note: "Chocolate meets coffee." },
-            ].map((product) => (
-              <div key={product.name} className="p-8 border border-border bg-card">
-                <h3 className="text-lg font-serif text-primary mb-2">{product.name}</h3>
-                <p className="text-muted-foreground text-sm">{product.note}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Preview */}
-      <section className="py-24 lg:py-32 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="divider-gold mx-auto mb-8" />
-          <h2 className="text-3xl md:text-5xl font-serif mb-8">About <span className="text-gold-gradient">IDEXCY</span></h2>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-10">
-            IDEXCY stands for <em className="text-foreground">Ideal That Exceeds the Cycle</em>. 
-            We believe real indulgence doesn't need compromise. Premium dark chocolate, clean ingredients, no shortcuts.
-          </p>
-          <Link
-            to="/about"
-            className="inline-block border border-primary text-primary px-8 py-3 text-sm tracking-[0.15em] uppercase font-body hover:bg-primary hover:text-primary-foreground transition-colors"
-          >
-            Learn More
+        <div className="p-10 lg:p-14 bg-secondary border-y lg:border-y-0 lg:border-x border-border">
+          <p className="font-serif text-lg mb-1">90% Dark Chocolate</p>
+          <p className="text-xs text-muted-foreground mb-4">Sweetened with Monk Fruit</p>
+          <p className="text-2xl font-serif mb-1">₹359</p>
+          <p className="text-xs text-muted-foreground mb-6">70 g</p>
+          <Link to="/product" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
+            View Product →
           </Link>
+        </div>
+
+        <div className="relative min-h-[260px]">
+          <img
+            src={chocolateTexture.url}
+            alt="Broken pieces of dark chocolate with cacao nibs"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      </section>
+
+      {/* Impact */}
+      <section className="bg-secondary grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
+        <div className="p-10 lg:p-14">
+          <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Impact</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            We're not just making chocolate.
+            <br />
+            We're creating a positive cycle.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 p-10 lg:p-14 lg:border-l border-border">
+          {[
+            "Supporting Indian Cacao Farmers",
+            "Sustainable & Ethical Practices",
+            "Clean Ingredients, Better Health",
+            "Thoughtful Choices, Stronger Planet",
+          ].map((t) => (
+            <div key={t} className="flex flex-col items-center text-center gap-3">
+              <span className="text-accent text-2xl">✦</span>
+              <span className="text-xs text-muted-foreground leading-relaxed">{t}</span>
+            </div>
+          ))}
         </div>
       </section>
     </main>
