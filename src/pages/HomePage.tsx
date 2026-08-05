@@ -198,6 +198,14 @@ const HomePage = () => {
         </div>
 
         <div className="p-10 lg:p-14 bg-secondary border-y lg:border-y-0 lg:border-x border-border">
+          <Link to="/product" className="block mb-6 overflow-hidden">
+            <img
+              src={barFlatlay.url}
+              alt="IDEXCY 90% dark chocolate bar with monk fruit packaging and cacao beans"
+              loading="lazy"
+              className="w-full aspect-[4/3] object-cover transition-transform duration-500 hover:scale-[1.03]"
+            />
+          </Link>
           <p className="font-serif text-lg mb-1">90% Dark Chocolate</p>
           <p className="text-xs text-muted-foreground mb-4">Sweetened with Monk Fruit</p>
           <p className="text-2xl font-serif mb-1">₹359</p>
@@ -206,6 +214,7 @@ const HomePage = () => {
             View Product →
           </Link>
         </div>
+
 
         <div className="relative min-h-[260px]">
           <img
