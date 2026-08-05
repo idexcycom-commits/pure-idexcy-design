@@ -5,8 +5,9 @@ import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
 import monkFruit from "@/assets/monk-fruit.jpg";
 import chocolateTexture from "@/assets/chocolate-texture.jpg";
+import barFlatlay from "@/assets/idexcy-bar-flatlay.png.asset.json";
+import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 
-const claims = ["No Refined Sugar", "No Palm Oil", "No Fillers", "No Soy Lecithin"];
 
 const ingredients = [
   {
