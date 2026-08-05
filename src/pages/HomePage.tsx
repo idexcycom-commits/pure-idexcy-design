@@ -36,7 +36,7 @@ const HomePage = () => {
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-24">
           <div className="max-w-xl animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] mb-5">
