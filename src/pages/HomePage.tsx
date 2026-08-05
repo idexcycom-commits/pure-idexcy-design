@@ -84,14 +84,13 @@ const HomePage = () => {
       {/* Claim strip */}
       <section className="border-y border-border bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-wrap items-center gap-x-12 gap-y-4">
-          {claims.map((c) => (
-            <div key={c} className="flex items-center gap-3">
-              <span className="w-6 h-6 rounded-full border border-accent/60 flex items-center justify-center text-[10px] text-accent">
-                ✕
-              </span>
-              <span className="text-xs tracking-[0.1em] text-muted-foreground">{c}</span>
+          {CLAIMS.map(({ label, Icon }) => (
+            <div key={label} className="flex items-center gap-3">
+              <ClaimBadge label={label} Icon={Icon} />
+              <span className="text-xs tracking-[0.1em] text-muted-foreground">{label}</span>
             </div>
           ))}
+
         </div>
       </section>
 
@@ -166,14 +165,13 @@ const HomePage = () => {
           <div className="lg:border-l lg:pl-16 border-border">
             <h2 className="text-xs tracking-[0.25em] uppercase text-center mb-10">What Doesn't</h2>
             <div className="grid grid-cols-2 gap-y-10 gap-x-6">
-              {claims.map((c) => (
-                <div key={c} className="flex flex-col items-center text-center gap-3">
-                  <span className="w-12 h-12 rounded-full border border-accent/60 flex items-center justify-center text-accent">
-                    ✕
-                  </span>
-                  <span className="text-xs text-muted-foreground">{c}</span>
+              {CLAIMS.map(({ label, Icon }) => (
+                <div key={label} className="flex flex-col items-center text-center gap-3">
+                  <ClaimBadge label={label} Icon={Icon} size="lg" />
+                  <span className="text-xs text-muted-foreground">{label}</span>
                 </div>
               ))}
+
             </div>
             <p className="text-xs text-muted-foreground text-center leading-relaxed mt-12">
               That's not a marketing claim. That's the ingredient label.
