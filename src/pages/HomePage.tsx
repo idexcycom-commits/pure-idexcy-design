@@ -5,8 +5,9 @@ import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
 import monkFruit from "@/assets/monk-fruit.jpg";
 import chocolateTexture from "@/assets/chocolate-texture.jpg";
+import barFlatlay from "@/assets/idexcy-bar-flatlay.png.asset.json";
+import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 
-const claims = ["No Refined Sugar", "No Palm Oil", "No Fillers", "No Soy Lecithin"];
 
 const ingredients = [
   {
@@ -83,14 +84,13 @@ const HomePage = () => {
       {/* Claim strip */}
       <section className="border-y border-border bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-wrap items-center gap-x-12 gap-y-4">
-          {claims.map((c) => (
-            <div key={c} className="flex items-center gap-3">
-              <span className="w-6 h-6 rounded-full border border-accent/60 flex items-center justify-center text-[10px] text-accent">
-                ✕
-              </span>
-              <span className="text-xs tracking-[0.1em] text-muted-foreground">{c}</span>
+          {CLAIMS.map(({ label, Icon }) => (
+            <div key={label} className="flex items-center gap-3">
+              <ClaimBadge label={label} Icon={Icon} />
+              <span className="text-xs tracking-[0.1em] text-muted-foreground">{label}</span>
             </div>
           ))}
+
         </div>
       </section>
 
@@ -165,14 +165,13 @@ const HomePage = () => {
           <div className="lg:border-l lg:pl-16 border-border">
             <h2 className="text-xs tracking-[0.25em] uppercase text-center mb-10">What Doesn't</h2>
             <div className="grid grid-cols-2 gap-y-10 gap-x-6">
-              {claims.map((c) => (
-                <div key={c} className="flex flex-col items-center text-center gap-3">
-                  <span className="w-12 h-12 rounded-full border border-accent/60 flex items-center justify-center text-accent">
-                    ✕
-                  </span>
-                  <span className="text-xs text-muted-foreground">{c}</span>
+              {CLAIMS.map(({ label, Icon }) => (
+                <div key={label} className="flex flex-col items-center text-center gap-3">
+                  <ClaimBadge label={label} Icon={Icon} size="lg" />
+                  <span className="text-xs text-muted-foreground">{label}</span>
                 </div>
               ))}
+
             </div>
             <p className="text-xs text-muted-foreground text-center leading-relaxed mt-12">
               That's not a marketing claim. That's the ingredient label.
@@ -199,6 +198,14 @@ const HomePage = () => {
         </div>
 
         <div className="p-10 lg:p-14 bg-secondary border-y lg:border-y-0 lg:border-x border-border">
+          <Link to="/product" className="block mb-6 overflow-hidden">
+            <img
+              src={barFlatlay.url}
+              alt="IDEXCY 90% dark chocolate bar with monk fruit packaging and cacao beans"
+              loading="lazy"
+              className="w-full aspect-[4/3] object-cover transition-transform duration-500 hover:scale-[1.03]"
+            />
+          </Link>
           <p className="font-serif text-lg mb-1">90% Dark Chocolate</p>
           <p className="text-xs text-muted-foreground mb-4">Sweetened with Monk Fruit</p>
           <p className="text-2xl font-serif mb-1">₹359</p>
@@ -207,6 +214,7 @@ const HomePage = () => {
             View Product →
           </Link>
         </div>
+
 
         <div className="relative min-h-[260px]">
           <img

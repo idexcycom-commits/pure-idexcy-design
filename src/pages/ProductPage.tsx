@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronDown } from "lucide-react";
+import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
+
 import {
   Carousel,
   CarouselContent,
@@ -107,9 +109,20 @@ const ProductPage = () => {
               </p>
 
               {/* Clean Label */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-8">
                 <span>✦</span> Clean Label Certified
               </div>
+
+              {/* Free-from claims */}
+              <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10">
+                {CLAIMS.map(({ label, Icon }) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <ClaimBadge label={label} Icon={Icon} />
+                    <span className="text-xs tracking-[0.1em] text-muted-foreground">{label}</span>
+                  </div>
+                ))}
+              </div>
+
 
               {/* Ingredients */}
               <div className="mb-10">
