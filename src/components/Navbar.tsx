@@ -24,9 +24,15 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
-          <Link to="/" className="text-2xl font-serif font-bold tracking-[0.2em] text-gold-gradient">
-            IDEXCY
+          <Link to="/" className="flex flex-col leading-none">
+            <span className="text-2xl font-serif font-bold tracking-[0.3em] text-gold-gradient">
+              IDEXCY
+            </span>
+            <span className="text-[8px] tracking-[0.22em] uppercase text-muted-foreground mt-1">
+              Idea that exceeds the cycle
+            </span>
           </Link>
+
 
           {/* Desktop */}
           <div className="hidden md:flex items-center gap-8">
