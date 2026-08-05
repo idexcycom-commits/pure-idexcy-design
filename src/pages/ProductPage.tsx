@@ -108,10 +108,10 @@ const ProductPage = () => {
                 Dark Chocolate with Monk Fruit
               </p>
 
-              {/* Clean Label */}
+              {/* Clean Label 
               <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-8">
                 <span>✦</span> Clean Label Certified
-              </div>
+              </div>*/}
 
               {/* Free-from claims */}
               <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10">
@@ -128,7 +128,7 @@ const ProductPage = () => {
               <div className="mb-10">
                 <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Ingredients</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Cacao mass, cocoa butter, monk fruit extract. That's it.
+                  Cacao nibs, cocoa butter, monk fruit extract. That's it.
                 </p>
               </div>
 

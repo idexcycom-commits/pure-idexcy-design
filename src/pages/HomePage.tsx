@@ -37,7 +37,7 @@ const HomePage = () => {
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background  to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-24">
           <div className="max-w-xl animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] mb-5">
@@ -182,7 +182,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Our chocolate */}
+      {/* Our chocolate 
       <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
         <div className="p-10 lg:p-14 bg-background">
           <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Chocolate</h2>
@@ -215,7 +215,7 @@ const HomePage = () => {
           </Link>
         </div>
       </section>
-
+*/}
 
       {/* Impact */}
       <section className="bg-secondary grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
