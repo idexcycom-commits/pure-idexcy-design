@@ -10,7 +10,11 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <h3 className="text-xl font-serif tracking-[0.2em] text-gold-gradient mb-4">IDEXCY</h3>
+            <h3 className="text-2xl font-serif tracking-[0.3em] text-gold-gradient mb-1">IDEXCY</h3>
+            <p className="text-[9px] tracking-[0.22em] uppercase text-muted-foreground mb-4">
+              Idea that exceeds the cycle
+            </p>
+
             <p className="text-muted-foreground text-sm leading-relaxed">
               Simple. Strong. Dark Chocolate.<br />
               Sweetened with monk fruit. No refined sugar.
