@@ -4,9 +4,18 @@ import cacaoPod from "@/assets/cacao-pod-hands.png";
 import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
 import monkFruit from "@/assets/monk-fruit.jpg";
-
+import cocoa from "@/assets/logo/icons8-cocoa-30.png";
+import leaf from "@/assets/logo/icons8-leaf-80.png";
+import mission from "@/assets/logo/icons8-mission-50.png";
+import tree from "@/assets/logo/icons8-tree-48.png";
+import earth from "@/assets/logo/icons8-earth-50.png";
+import sustainable from "@/assets/logo/icons8-sustainable-64.png";
+import clean from "@/assets/logo/icons8-clean-50.png";
+import eye from "@/assets/logo/icons8-eye-50.png";
 import barFlatlay from "@/assets/idexcy-bar-flatlay.png.asset.json";
 import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
+import { Icon } from "@radix-ui/react-select";
+import { icons } from "lucide-react";
 
 
 const ingredients = [
@@ -37,7 +46,7 @@ const HomePage = () => {
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background  to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background  to-transparent bg-background/70" />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-24">
           <div className="max-w-xl animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] mb-5">
@@ -56,7 +65,15 @@ const HomePage = () => {
               Better for you. Better for the world.
             </p>
             <p className="text-sm text-foreground mb-10 flex items-start gap-3">
-              <span className="text-accent text-lg leading-none">✦</span>
+              <span className="text-accent text-lg leading-none">
+               <img 
+      src={cocoa} 
+   width={50}
+      height={50}
+      className={`inline-block object-contain `}
+      style={{ display: 'inline-block', verticalAlign: 'middle' }}
+    />
+              </span>
               <span>
                 Sweetened with
                 <br />
@@ -105,7 +122,12 @@ const HomePage = () => {
           />
           <div className="absolute inset-0 bg-background/70" />
           <div className="relative z-10 p-10 lg:p-12">
-            <span className="text-accent text-xl">✦</span>
+            <span className="text-accent text-xl">  <img 
+      src={leaf} 
+  
+      className={`inline-block object-contain `}
+      style={{ display: 'inline-block', verticalAlign: 'middle' }}
+    /></span>
             <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">Our Story</h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
               IDEXCY was born from a simple belief — chocolate should be honest. So we crafted a
@@ -121,15 +143,23 @@ const HomePage = () => {
         {[
           {
             title: "Our Mission",
+            icons:mission,
             body: "To create clean, honest chocolate that fuels modern lifestyles and respects the planet.",
           },
           {
             title: "Our Vision",
+             icons:eye,
             body: "A world where better ingredients lead to better choices, breaking the cycle of compromise.",
           },
         ].map((item) => (
           <div key={item.title} className="p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-border bg-background">
-            <span className="text-accent text-xl">✦</span>
+            <span className="text-accent text-xl"> <img 
+      src={item.icons} 
+   width={50}
+      height={50}
+      className={`inline-block object-contain `}
+      style={{ display: 'inline-block', verticalAlign: 'middle' }}
+    /></span>
             <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">{item.title}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.body}</p>
             <Link to="/about" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
@@ -229,14 +259,30 @@ const HomePage = () => {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 p-10 lg:p-14 lg:border-l border-border">
           {[
-            "Supporting Indian Cacao Farmers",
-            "Sustainable & Ethical Practices",
-            "Clean Ingredients, Better Health",
-            "Thoughtful Choices, Stronger Planet",
+            {
+            title: "Supporting Indian Cacao Farmers",
+            icons: tree
+          }, 
+          {
+            title: "Sustainable & Ethical Practices",
+            icons: sustainable
+          }, {
+            title: "Clean Ingredients, Better Health",
+            icons: clean
+          }, {
+            title: "Thoughtful Choices, Stronger Planet",
+            icons: earth
+          }
           ].map((t) => (
-            <div key={t} className="flex flex-col items-center text-center gap-3">
-              <span className="text-accent text-2xl">✦</span>
-              <span className="text-xs text-muted-foreground leading-relaxed">{t}</span>
+            <div key={t.title} className="flex flex-col items-center text-center gap-3">
+              <span className="text-accent text-2xl"><img 
+      src={t.icons} 
+   width={50}
+      height={50}
+      className={`inline-block object-contain `}
+      style={{ display: 'inline-block' }}
+    /></span>
+              <span className="text-xs text-muted-foreground leading-relaxed">{t.title}</span>
             </div>
           ))}
         </div>
