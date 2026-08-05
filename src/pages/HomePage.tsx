@@ -4,7 +4,7 @@ import cacaoPod from "@/assets/cacao-pod-hands.png";
 import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
 import monkFruit from "@/assets/monk-fruit.jpg";
-import chocolateTexture from "@/assets/chocolate-texture.jpg";
+
 import barFlatlay from "@/assets/idexcy-bar-flatlay.png.asset.json";
 import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 
@@ -183,7 +183,7 @@ const HomePage = () => {
       </section>
 
       {/* Our chocolate */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 border-b border-border">
+      <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
         <div className="p-10 lg:p-14 bg-background">
           <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Chocolate</h2>
           <p className="text-sm text-muted-foreground leading-relaxed mb-8">
@@ -197,7 +197,7 @@ const HomePage = () => {
           </Link>
         </div>
 
-        <div className="p-10 lg:p-14 bg-secondary border-y lg:border-y-0 lg:border-x border-border">
+        <div className="p-10 lg:p-14 bg-secondary border-y lg:border-y-0 lg:border-l border-border">
           <Link to="/product" className="block mb-6 overflow-hidden">
             <img
               src={barFlatlay.url}
@@ -214,17 +214,8 @@ const HomePage = () => {
             View Product →
           </Link>
         </div>
-
-
-        <div className="relative min-h-[260px]">
-          <img
-            src={chocolateTexture}
-            alt="Broken pieces of dark chocolate with cacao nibs"
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
       </section>
+
 
       {/* Impact */}
       <section className="bg-secondary grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
