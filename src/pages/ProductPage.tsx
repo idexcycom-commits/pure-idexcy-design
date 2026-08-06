@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-  { src: flatlayPack, alt: "IDEXCY 90% Dark Chocolate bar beside its packaging" },
+
   { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
   { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
 ];

@@ -4,14 +4,14 @@ import cacaoPod from "@/assets/cacao-pod-hands.png";
 import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
 import monkFruit from "@/assets/monk-fruit.jpg";
-import cocoa from "@/assets/logo/icons8-cocoa-30.png";
-import leaf from "@/assets/logo/icons8-leaf-80.png";
-import mission from "@/assets/logo/icons8-mission-50.png";
-import tree from "@/assets/logo/icons8-tree-48.png";
-import earth from "@/assets/logo/icons8-earth-50.png";
-import sustainable from "@/assets/logo/icons8-sustainable-64.png";
-import clean from "@/assets/logo/icons8-clean-50.png";
-import eye from "@/assets/logo/icons8-eye-50.png";
+import fruit from "@/assets/logo/icons8-fruit-50(brown).png";
+import leaf from "@/assets/logo/icons8-leaf-30(brown).png";
+import mission from "@/assets/logo/icons8-mission-50 (brown).png";
+import tree from "@/assets/logo/icons8-tree-48 (brown).png";
+import earth from "@/assets/logo/icons8-earth-50 (brown).png";
+import sustainable from "@/assets/logo/icons8-recycling-64(brown).png";
+import clean from "@/assets/logo/icons8-plant-48 (brown).png";
+import eye from "@/assets/logo/icons8-vision-50(brown).png";
 import barFlatlay from "@/assets/idexcy-bar-flatlay.png.asset.json";
 import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 import { Icon } from "@radix-ui/react-select";
@@ -68,7 +68,7 @@ const HomePage = () => {
             <p className="text-sm text-foreground mb-10 flex items-start gap-3">
               <span className="text-accent text-lg leading-none">
                <img 
-      src={cocoa} 
+      src={fruit} 
    width={50}
       height={50}
       className={`inline-block object-contain `}
@@ -125,7 +125,8 @@ const HomePage = () => {
           <div className="relative z-10 p-10 lg:p-12">
             <span className="text-accent text-xl">  <img 
       src={leaf} 
-  
+     width={30}
+                height={30}
       className={`inline-block object-contain `}
       style={{ display: 'inline-block', verticalAlign: 'middle' }}
     /></span>
@@ -157,8 +158,8 @@ const HomePage = () => {
             <div key={item.title} className="p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-border bg-background">
               <span className="text-accent text-xl"> <img
                 src={item.icons}
-                width={50}
-                height={50}
+                width={30}
+                height={30}
                 className="inline-block object-contain"
                 style={{ display: 'inline-block', verticalAlign: 'middle' }}
               /></span>
