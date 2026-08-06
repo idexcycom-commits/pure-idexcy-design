@@ -251,7 +251,7 @@ const HomePage = () => {
 */}
 
       {/* Impact */}
-      <section className="bg-secondary grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
+      <section className="bg-background grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
         <div className="p-10 lg:p-14">
           <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Impact</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
