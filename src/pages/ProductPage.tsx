@@ -82,7 +82,7 @@ const ProductCarousel = () => {
 const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
-  const [zoomOpen, setZoomOpen] = useState(false);
+  
   const [readMore, setReadMore] = useState(false);
 
   const handleAdd = () => {
