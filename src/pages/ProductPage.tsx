@@ -18,9 +18,9 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-
   { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
   { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
+  { src: flatlayPack, alt: "IDEXCY dark chocolate bar with its packaging" },
 ];
 
 const PRODUCT = {
@@ -31,6 +31,24 @@ const PRODUCT = {
   image: packFront,
 };
 
+const BENEFITS = [
+  "Zero refined sugar",
+  "90% cocoa content",
+  "Rich in antioxidants & flavonoids",
+  "Zero glycemic impact sweetener",
+  "No preservatives or artificial flavors",
+  "Supports heart health",
+  "Mood-enhancing natural compounds",
+];
+
+const DiscountBadge = ({ className = "" }: { className?: string }) => (
+  <div
+    className={`h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20 ${className}`}
+  >
+    <span className="text-xl font-bold font-serif leading-none">28%</span>
+    <span className="text-[10px] uppercase tracking-wider font-medium">Discount</span>
+  </div>
+);
 
 const ProductCarousel = () => {
   const [api, setApi] = useState<CarouselApi>();
@@ -45,8 +63,10 @@ const ProductCarousel = () => {
   }, [api]);
 
   return (
-    <div className="flex flex-col items-center gap-6">
-      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full max-w-[320px]">
+    <div className="relative flex flex-col items-center gap-6 bg-card border border-border/60 px-6 py-10">
+      <DiscountBadge className="absolute -top-6 -right-4 z-10 md:-top-8 md:-right-8" />
+
+      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full max-w-[340px]">
         <CarouselContent>
           {IMAGES.map((img) => (
             <CarouselItem key={img.src}>
@@ -54,7 +74,8 @@ const ProductCarousel = () => {
                 <img
                   src={img.src}
                   alt={img.alt}
-                  className="max-w-[280px] w-full object-contain"
+                  loading="lazy"
+                  className="max-w-[300px] w-full object-contain"
                 />
               </div>
             </CarouselItem>
@@ -63,15 +84,14 @@ const ProductCarousel = () => {
         <CarouselPrevious className="border-primary/40 text-primary" />
         <CarouselNext className="border-primary/40 text-primary" />
       </Carousel>
+
       <div className="flex gap-2">
         {IMAGES.map((_, i) => (
           <button
             key={i}
             onClick={() => api?.scrollTo(i)}
             aria-label={`Go to image ${i + 1}`}
-            className={`h-1.5 w-6 transition-colors ${
-              current === i ? "bg-primary" : "bg-primary/30"
-            }`}
+            className={`h-1.5 w-6 transition-colors ${current === i ? "bg-primary" : "bg-primary/30"}`}
           />
         ))}
       </div>
@@ -82,7 +102,6 @@ const ProductCarousel = () => {
 const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
-  
   const [readMore, setReadMore] = useState(false);
 
   const handleAdd = () => {
@@ -93,28 +112,45 @@ const ProductPage = () => {
 
   return (
     <main className="pt-20">
-      <section className="py-24 lg:py-32 px-6">
+      <section className="py-20 lg:py-28 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Image Carousel */}
-            <ProductCarousel />
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+            {/* Image */}
+            <div className="lg:sticky lg:top-28">
+              <ProductCarousel />
+            </div>
 
             {/* Details */}
             <div>
               <div className="divider-gold mb-8" />
-              <h1 className="text-4xl md:text-5xl font-serif mb-4">
-                IDEXCY 
-              </h1>
+              <h1 className="text-4xl md:text-5xl font-serif mb-3">IDEXCY</h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Dark Chocolate with Monk Fruit
+                90% Dark Chocolate with Monk Fruit
               </p>
 
+              {/* Price */}
+              <div className="mb-8 pb-8 border-b border-border">
+                <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] mb-2">
+                  Limited Offer
+                </p>
+                <p className="text-3xl md:text-4xl font-serif text-foreground">
+                  ₹{PRODUCT.price}
+                  <span className="line-through opacity-50 text-muted-foreground ml-3 text-lg">
+                    ₹{PRODUCT.originalPrice}
+                  </span>
+                </p>
+              </div>
 
-
+              {/* CTA */}
+              <button
+                onClick={handleAdd}
+                className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto mb-10"
+              >
+                Add to Cart
+              </button>
 
               {/* Free-from claims */}
-              <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-10">
                 {CLAIMS.map(({ label, Icon }) => (
                   <div key={label} className="flex items-center gap-3">
                     <ClaimBadge label={label} Icon={Icon} />
@@ -123,10 +159,11 @@ const ProductPage = () => {
                 ))}
               </div>
 
-
               {/* Ingredients */}
               <div className="mb-10">
-                <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Ingredients</h3>
+                <h2 className="text-sm tracking-[0.15em] uppercase text-foreground mb-3">
+                  Ingredients
+                </h2>
                 <p className="text-muted-foreground leading-relaxed">
                   Cacao nibs, cocoa butter, monk fruit extract. That's it.
                 </p>
@@ -134,19 +171,13 @@ const ProductPage = () => {
 
               {/* Benefits */}
               <div className="mb-10">
-                <h3 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">Benefits</h3>
-                <ul className="space-y-3">
-                  {[
-                    "Zero refined sugar",
-                    "90% cocoa content",
-                    "Rich in antioxidants & flavonoids",
-                    "Zero glycemic impact sweetener",
-                    "No preservatives or artificial flavors",
-                    "Supports heart health",
-                    "Mood-enhancing natural compounds",
-                  ].map((benefit) => (
-                    <li key={benefit} className="flex items-center gap-3 text-muted-foreground">
-                      <span className="text-primary text-xs">✦</span>
+                <h2 className="text-sm tracking-[0.15em] uppercase text-foreground mb-4">
+                  Benefits
+                </h2>
+                <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                  {BENEFITS.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-3 text-muted-foreground">
+                      <span className="text-primary text-xs mt-1">✦</span>
                       {benefit}
                     </li>
                   ))}
@@ -154,7 +185,7 @@ const ProductPage = () => {
               </div>
 
               {/* Read More */}
-              <div className="mb-10 border-t border-primary/20 pt-6">
+              <div className="border-t border-border pt-6">
                 <button
                   onClick={() => setReadMore((v) => !v)}
                   className="flex items-center gap-2 text-sm tracking-[0.15em] uppercase text-primary hover:opacity-80 transition-opacity"
@@ -168,64 +199,48 @@ const ProductPage = () => {
                 {readMore && (
                   <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
                     <div>
-                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Storage</h4>
+                      <h3 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">
+                        Storage
+                      </h3>
                       <p>Store below 25°C in a cool, dry place away from direct sunlight.</p>
                     </div>
                     <div>
-                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Shelf Life</h4>
+                      <h3 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">
+                        Shelf Life
+                      </h3>
                       <p>Best consumed within 1 year of manufacture.</p>
                     </div>
                     <div>
-                      <h4 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">Care</h4>
+                      <h3 className="text-xs tracking-[0.15em] uppercase text-foreground mb-2">
+                        Care
+                      </h3>
                       <p>Avoid contact with water and moisture — it will spoil the texture and fiber.</p>
                     </div>
-                    
                   </div>
                 )}
               </div>
-
-              {/* Price & Discount */}
-              <div className="mb-6 flex items-center gap-5">
-                <div className="h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20">
-                  <span className="text-xl font-bold font-serif leading-none">28%</span>
-                  <span className="text-[10px] uppercase tracking-wider font-medium">Discount</span>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Limited Offer</p>
-                  <p className="text-2xl md:text-3xl font-serif text-foreground">
-                    <span className="line-through opacity-50 text-muted-foreground mr-2 text-lg">₹{PRODUCT.originalPrice}</span>
-                    ₹{PRODUCT.price}
-                  </p>
-                </div>
-              </div>
-
-              {/* CTA */}
-              <button
-                onClick={handleAdd}
-                className="bg-gold-gradient text-primary-foreground px-10 py-4 text-sm tracking-[0.2em] uppercase font-body font-medium hover:opacity-90 transition-opacity w-full md:w-auto"
-              >
-                Add to Cart
-              </button>
             </div>
           </div>
 
           {/* Story Section */}
-          <div className="mt-32 max-w-3xl mx-auto text-center">
+          <div className="mt-28 max-w-3xl mx-auto text-center">
             <div className="divider-gold mx-auto mb-8" />
-            <h2 className="text-3xl md:text-4xl font-serif mb-8">The Story of <span className="text-gold-gradient">Our Chocolate</span></h2>
+            <h2 className="text-3xl md:text-4xl font-serif mb-8">
+              The Story of <span className="text-gold-gradient">Our Chocolate</span>
+            </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              Every bar starts with ethically sourced cacao beans, slow-roasted to unlock deep, complex flavors. 
-              We grind them in small batches, blending only with pure cocoa butter and monk fruit extract.
+              Every bar starts with ethically sourced cacao beans, slow-roasted to unlock deep,
+              complex flavors. We grind them in small batches, blending only with pure cocoa butter
+              and monk fruit extract.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              No shortcuts. No fillers. No compromise. Just chocolate the way it should be — 
-              pure, powerful, and honest.
+              No shortcuts. No fillers. No compromise. Just chocolate the way it should be — pure,
+              powerful, and honest.
             </p>
           </div>
         </div>
       </section>
     </main>
-
   );
 };
 
