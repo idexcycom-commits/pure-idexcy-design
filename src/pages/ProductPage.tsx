@@ -110,10 +110,8 @@ const ProductPage = () => {
                 Dark Chocolate with Monk Fruit
               </p>
 
-              {/* Clean Label 
-              <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-8">
-                <span>✦</span> Clean Label Certified
-              </div>*/}
+
+
 
               {/* Free-from claims */}
               <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10">
