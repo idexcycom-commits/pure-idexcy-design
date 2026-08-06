@@ -18,9 +18,9 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-  { src: flatlayPack.url, alt: "IDEXCY 90% Dark Chocolate bar beside its packaging" },
-  { src: packFront.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
-  { src: packBack.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
+  { src: flatlayPack, alt: "IDEXCY 90% Dark Chocolate bar beside its packaging" },
+  { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
+  { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
 ];
 
 const PRODUCT = {
@@ -28,7 +28,7 @@ const PRODUCT = {
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 359,
   originalPrice: 499,
-  image: packFront.url,
+  image: packFront,
 };
 
 
