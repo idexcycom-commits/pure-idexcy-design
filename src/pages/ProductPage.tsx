@@ -1,10 +1,10 @@
-import frontImage from "@/assets/idexcy-front.png";
-import backImage from "@/assets/idexcy-back.png";
+import flatlayPack from "@/assets/idexcy-flatlay-pack.png.asset.json";
+import packFront from "@/assets/idexcy-pack-front.jpg.asset.json";
+import packBack from "@/assets/idexcy-pack-back.png.asset.json";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronDown } from "lucide-react";
 import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 
@@ -18,8 +18,9 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-  { src: frontImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
-  { src: backImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
+  { src: flatlayPack.url, alt: "IDEXCY 90% Dark Chocolate bar beside its packaging" },
+  { src: packFront.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
+  { src: packBack.url, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
 ];
 
 const PRODUCT = {
@@ -27,8 +28,9 @@ const PRODUCT = {
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 359,
   originalPrice: 499,
-  image: frontImage,
+  image: packFront.url,
 };
+
 
 const ProductCarousel = () => {
   const [api, setApi] = useState<CarouselApi>();
