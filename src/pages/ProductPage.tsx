@@ -1,10 +1,10 @@
-import frontImage from "@/assets/idexcy-front.png";
-import backImage from "@/assets/idexcy-back.png";
+import flatlayPack from "@/assets/idexcy-flatlay-pack.jpg";
+import packFront from "@/assets/idexcy-pack-front.jpg";
+import packBack from "@/assets/idexcy-pack-back.jpg";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronDown } from "lucide-react";
 import ClaimBadge, { CLAIMS } from "@/components/ClaimBadge";
 
@@ -18,8 +18,9 @@ import {
 } from "@/components/ui/carousel";
 
 const IMAGES = [
-  { src: frontImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — front" },
-  { src: backImage, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — back" },
+  { src: flatlayPack, alt: "IDEXCY 90% Dark Chocolate bar beside its packaging" },
+  { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
+  { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
 ];
 
 const PRODUCT = {
@@ -27,8 +28,9 @@ const PRODUCT = {
   name: "IDEXCY Dark Chocolate with Monk Fruit",
   price: 359,
   originalPrice: 499,
-  image: frontImage,
+  image: packFront,
 };
+
 
 const ProductCarousel = () => {
   const [api, setApi] = useState<CarouselApi>();
@@ -80,7 +82,7 @@ const ProductCarousel = () => {
 const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
-  const [zoomOpen, setZoomOpen] = useState(false);
+  
   const [readMore, setReadMore] = useState(false);
 
   const handleAdd = () => {
@@ -108,10 +110,8 @@ const ProductPage = () => {
                 Dark Chocolate with Monk Fruit
               </p>
 
-              {/* Clean Label 
-              <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary text-xs tracking-[0.15em] uppercase mb-8">
-                <span>✦</span> Clean Label Certified
-              </div>*/}
+
+
 
               {/* Free-from claims */}
               <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10">
@@ -222,37 +222,10 @@ const ProductPage = () => {
               pure, powerful, and honest.
             </p>
           </div>
-{/*
-          
-          <div className="mt-32 max-w-5xl mx-auto text-center">
-            <div className="divider-gold mx-auto mb-8" />
-            <h2 className="text-3xl md:text-4xl font-serif mb-4">The <span className="text-gold-gradient">Packaging</span></h2>
-            <p className="text-muted-foreground mb-10">Click the image to zoom in.</p>
-            <button
-              onClick={() => setZoomOpen(true)}
-              className="block w-full group cursor-zoom-in"
-              aria-label="Zoom packaging image"
-            >
-              <img
-                src={packagingImage}
-                alt="IDEXCY 90% Dark Chocolate with Monk Fruit packaging — front and back"
-                className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </button>
-          </div>   */}
         </div>
       </section>
-{/*
-      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="max-w-[95vw] w-full p-0 bg-background border-primary/20">
-          <img
-            src={packagingImage}
-            alt="IDEXCY packaging zoomed"
-            className="w-full h-auto"
-          />
-        </DialogContent>
-      </Dialog>*/}
     </main>
+
   );
 };
 
