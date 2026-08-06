@@ -1,6 +1,6 @@
-import flatlayPack from "@/assets/idexcy-flatlay-pack.png.asset.json";
-import packFront from "@/assets/idexcy-pack-front.jpg.asset.json";
-import packBack from "@/assets/idexcy-pack-back.png.asset.json";
+import flatlayPack from "@/assets/idexcy-flatlay-pack.jpg";
+import packFront from "@/assets/idexcy-pack-front.jpg";
+import packBack from "@/assets/idexcy-pack-back.jpg";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
