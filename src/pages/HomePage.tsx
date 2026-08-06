@@ -47,7 +47,7 @@ const HomePage = () => {
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
         {/* bg-gradient-to-r */}
-        <div className="absolute inset-0  from-background  to-transparent bg-background/0" />
+        <div className="absolute inset-0 from-background to-transparent bg-background/70 md:bg-background/0" />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-24">
           <div className="max-w-xl animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-serif leading-[1.1] mb-5">
@@ -113,8 +113,8 @@ const HomePage = () => {
       </section>
 
       {/* Story / Mission / Vision */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 border-b border-border">
-        <div className="relative min-h-[340px] lg:col-span-1">
+      <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
+        <div className="relative min-h-[340px]">
           <img
             src={cacaoPod}
             alt="Hands holding a cacao pod filled with beans"
@@ -141,33 +141,35 @@ const HomePage = () => {
           </div>
         </div>
 
-        {[
-          {
-            title: "Our Mission",
-            icons:mission,
-            body: "To create clean, honest chocolate that fuels modern lifestyles and respects the planet.",
-          },
-          {
-            title: "Our Vision",
-             icons:eye,
-            body: "A world where better ingredients lead to better choices, breaking the cycle of compromise.",
-          },
-        ].map((item) => (
-          <div key={item.title} className="p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-border bg-background">
-            <span className="text-accent text-xl"> <img 
-      src={item.icons} 
-   width={50}
-      height={50}
-      className={`inline-block object-contain `}
-      style={{ display: 'inline-block', verticalAlign: 'middle' }}
-    /></span>
-            <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">{item.title}</h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.body}</p>
-            <Link to="/about" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
-              Read More →
-            </Link>
-          </div>
-        ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2">
+          {[
+            {
+              title: "Our Mission",
+              icons: mission,
+              body: "To create clean, honest chocolate that fuels modern lifestyles and respects the planet.",
+            },
+            {
+              title: "Our Vision",
+              icons: eye,
+              body: "A world where better ingredients lead to better choices, breaking the cycle of compromise.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-border bg-background">
+              <span className="text-accent text-xl"> <img
+                src={item.icons}
+                width={50}
+                height={50}
+                className="inline-block object-contain"
+                style={{ display: 'inline-block', verticalAlign: 'middle' }}
+              /></span>
+              <h2 className="text-2xl font-serif mt-6 mb-4 tracking-[0.05em]">{item.title}</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.body}</p>
+              <Link to="/about" className="text-xs tracking-[0.2em] uppercase text-primary hover:opacity-70 transition-opacity">
+                Read More →
+              </Link>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* What goes in / what doesn't */}
@@ -249,7 +251,7 @@ const HomePage = () => {
 */}
 
       {/* Impact */}
-      <section className="bg-secondary grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
+      <section className="bg-background grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] items-center">
         <div className="p-10 lg:p-14">
           <h2 className="text-xl font-serif tracking-[0.08em] mb-4">Our Impact</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
