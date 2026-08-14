@@ -172,8 +172,8 @@ const HomePage = () => {
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-background/70" />
-          <div className="relative z-10 p-10 lg:p-12">
+          <div className="absolute inset-0 bg-background/70 lg:w-[40%]" />
+          <div className="relative z-10 p-10 lg:p-12 lg:w-[40%] text-left">
             <span className="text-accent text-xl">  <img 
       src={leaf} 
      width={30}
