@@ -39,8 +39,51 @@ const ingredients = [
 const HomePage = () => {
   return (
     <main className="pt-20">
-      {/* Hero */}
-      <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-secondary">
+      {/* Hero — mobile */}
+      <section className="md:hidden relative overflow-hidden bg-secondary">
+        <img
+          src={heroMobile.url}
+          alt="IDEXCY 90% dark chocolate bar with cacao pod, beans and monk fruit"
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-chocolate/40 to-chocolate" />
+        <div className="relative z-10 px-6 pt-[58vw] pb-12 text-center">
+          <p className="text-[10px] tracking-[0.28em] uppercase text-cream/80 mb-3">
+            Idea that exceeds the cycle
+          </p>
+          <h1 className="text-4xl font-serif text-cream leading-[1.1] mb-5">
+            Crafted with Purpose.
+          </h1>
+          <p className="text-sm leading-relaxed text-cream/85 mb-6">
+            We go beyond the cycle of compromise.
+            <br />
+            Real ingredients. Real impact.
+            <br />
+            Better for you. Better for the world.
+          </p>
+          <p className="text-sm text-cream/90 mb-8 flex items-center justify-center gap-2">
+            <img src={fruit} width={26} height={26} alt="" className="inline-block object-contain" />
+            <span>Sweetened with pure monk fruit extract.</span>
+          </p>
+          <div className="flex flex-col gap-3">
+            <Link
+              to="/product"
+              className="bg-gold-gradient text-primary-foreground py-4 text-xs tracking-[0.25em] uppercase"
+            >
+              Shop Now
+            </Link>
+            <Link
+              to="/about"
+              className="border border-cream/60 text-cream py-4 text-xs tracking-[0.25em] uppercase"
+            >
+              Our Story
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Hero — desktop */}
+      <section className="relative min-h-[86vh] hidden md:flex items-center overflow-hidden bg-secondary">
         <img
           src={heroBar}
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
@@ -98,6 +141,7 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
 
       {/* Claim strip */}
       <section className="border-y border-border bg-background">
