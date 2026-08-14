@@ -2,7 +2,7 @@ import aboutImage from "@/assets/about-chocolate.jpg";
 
 const AboutPage = () => {
   return (
-    <main className="pt-20">
+    <main className="lg:pt-10">
       {/* Hero */}
       <section className="relative py-32 lg:py-40 px-6 overflow-hidden">
         <div

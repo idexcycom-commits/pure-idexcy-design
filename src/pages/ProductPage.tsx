@@ -111,7 +111,7 @@ const ProductPage = () => {
   };
 
   return (
-    <main className="pt-20">
+    <main className="lg:pt-10 ">
       <section className="py-20 lg:py-28 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">

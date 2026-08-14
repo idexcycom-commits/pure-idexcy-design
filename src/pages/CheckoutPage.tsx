@@ -61,7 +61,7 @@ const CheckoutPage = () => {
 
   if (placed) {
     return (
-      <main className="pt-20 min-h-screen">
+      <main className="lg:pt-10 min-h-screen">
         <section className="py-32 px-6">
           <div className="max-w-2xl mx-auto text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gold-gradient mb-8">

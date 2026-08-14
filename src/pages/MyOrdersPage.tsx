@@ -68,7 +68,7 @@ const MyOrdersPage = () => {
   if (!user) return <Navigate to="/auth" state={{ redirectTo: "/orders" }} replace />;
 
   return (
-    <main className="pt-20 min-h-screen">
+    <main className=" min-h-screen lg:pt-10">
       <section className="py-24 lg:py-32 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="divider-gold mb-8" />

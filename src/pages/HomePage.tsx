@@ -39,7 +39,7 @@ const ingredients = [
 
 const HomePage = () => {
   return (
-    <main className="pt-20">
+    <main className="-mt-10 md:mt-0 lg:pt-20 ">
       {/* Hero — mobile */}
       <section className="md:hidden relative overflow-hidden bg-secondary">
         <img
@@ -172,7 +172,7 @@ const HomePage = () => {
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-background/70 lg:w-[40%]" />
+          <div className="absolute inset-0 bg-background/70 lg:w-[40%] md:bg-background/0"  />
           <div className="relative z-10 p-10 lg:p-12 lg:w-[40%] text-left">
             <span className="text-accent text-xl">  <img 
       src={leaf} 

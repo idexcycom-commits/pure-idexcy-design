@@ -13,6 +13,7 @@ const Navbar = () => {
     { to: "/", label: "Home" },
     { to: "/product", label: "Product" },
     { to: "/about", label: "About" },
+    { to: "/cart", label: "My Cart" },
   ];
 
   const linkClass = (active: boolean) =>
@@ -21,12 +22,15 @@ const Navbar = () => {
     }`;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border ">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 ">
+        <div className="flex items-center justify-between  h-14 md:h-20">
           <Link to="/" className="flex flex-col leading-none">
             <span className="text-xl md:text-2xl font-serif font-bold tracking-[0.3em] text-gold-gradient">
               IDEXCY
+            </span>
+                <span className="text-[8px] tracking-[0.22em] uppercase text-muted-foreground mt-1">
+              Idea that exceeds the cycle
             </span>
           </Link>
 
@@ -42,7 +46,7 @@ const Navbar = () => {
                 {label}
               </Link>
             ))}
-            <CartIcon />
+            
             {user && (
               <Link
                 to="/orders"
@@ -87,9 +91,7 @@ const Navbar = () => {
                 {label}
               </Link>
             ))}
-            <div className="block py-3">
-              <CartIcon onClick={() => setIsOpen(false)} />
-            </div>
+            
             {user && (
               <Link
                 to="/orders"
@@ -98,7 +100,7 @@ const Navbar = () => {
               >
                 My Orders
               </Link>
-            )}
+            )} 
             <Link
               to={user ? "/profile" : "/auth"}
               onClick={() => setIsOpen(false)}
