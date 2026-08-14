@@ -25,11 +25,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex flex-col leading-none">
-            <span className="text-2xl font-serif font-bold tracking-[0.3em] text-gold-gradient">
+            <span className="text-xl md:text-2xl font-serif font-bold tracking-[0.3em] text-gold-gradient">
               IDEXCY
-            </span>
-            <span className="text-[8px] tracking-[0.22em] uppercase text-muted-foreground mt-1">
-              Idea that exceeds the cycle
             </span>
           </Link>
 
