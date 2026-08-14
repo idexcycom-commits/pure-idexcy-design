@@ -47,7 +47,7 @@ const HomePage = () => {
           alt="IDEXCY 90% dark chocolate bar with cacao pod, beans and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% via-chocolate/75 via-70% to-chocolate" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-30% via-chocolate/90 via-62% to-chocolate" />
         <div className="relative z-10 px-6 pt-[105vw] pb-12 text-center">
           <p className="text-[10px] tracking-[0.28em] uppercase text-cream/80 mb-3">
             Idea that exceeds the cycle
