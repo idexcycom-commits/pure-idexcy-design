@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import heroBar from "@/assets/hero-bar.png";
+import heroMobile from "@/assets/hero-mobile.jpg";
 import cacaoPod from "@/assets/cacao-pod-hands.png";
 import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
@@ -39,8 +40,51 @@ const ingredients = [
 const HomePage = () => {
   return (
     <main className="pt-20">
-      {/* Hero */}
-      <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-secondary">
+      {/* Hero — mobile */}
+      <section className="md:hidden relative overflow-hidden bg-secondary">
+        <img
+          src={heroMobile}
+          alt="IDEXCY 90% dark chocolate bar with cacao pod, beans and monk fruit"
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-30% via-chocolate/90 via-62% to-chocolate" />
+        <div className="relative z-10 px-6 pt-[105vw] pb-12 text-center">
+          <p className="text-[10px] tracking-[0.28em] uppercase text-cream/80 mb-3">
+            Idea that exceeds the cycle
+          </p>
+          <h1 className="text-4xl font-serif text-cream leading-[1.1] mb-5">
+            Crafted with Purpose.
+          </h1>
+          <p className="text-sm leading-relaxed text-cream/85 mb-6">
+            We go beyond the cycle of compromise.
+            <br />
+            Real ingredients. Real impact.
+            <br />
+            Better for you. Better for the world.
+          </p>
+          <p className="text-sm text-cream/90 mb-8 flex items-center justify-center gap-2">
+            <img src={fruit} width={26} height={26} alt="" className="inline-block object-contain" />
+            <span>Sweetened with pure monk fruit extract.</span>
+          </p>
+          <div className="flex flex-col gap-3">
+            <Link
+              to="/product"
+              className="bg-gold-gradient text-primary-foreground py-4 text-xs tracking-[0.25em] uppercase"
+            >
+              Shop Now
+            </Link>
+            <Link
+              to="/about"
+              className="border border-cream/60 text-cream py-4 text-xs tracking-[0.25em] uppercase"
+            >
+              Our Story
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Hero — desktop */}
+      <section className="relative min-h-[86vh] hidden md:flex items-center overflow-hidden bg-secondary">
         <img
           src={heroBar}
           alt="IDEXCY 90% dark chocolate bar with cacao pod and monk fruit"
@@ -99,8 +143,16 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Claim strip */}
-      <section className="border-y border-border bg-background">
+
+      {/* Claim strip — mobile */}
+      <section className="md:hidden border-b border-border bg-background">
+        <p className="px-4 py-4 text-center text-[11px] tracking-[0.08em] text-muted-foreground">
+          {CLAIMS.map(({ label }) => label).join("  •  ")}
+        </p>
+      </section>
+
+      {/* Claim strip — desktop */}
+      <section className="hidden md:block border-y border-border bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-wrap items-center gap-x-12 gap-y-4">
           {CLAIMS.map(({ label, Icon }) => (
             <div key={label} className="flex items-center gap-3">
@@ -108,7 +160,6 @@ const HomePage = () => {
               <span className="text-xs tracking-[0.1em] text-muted-foreground">{label}</span>
             </div>
           ))}
-
         </div>
       </section>
 
