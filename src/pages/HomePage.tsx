@@ -43,7 +43,7 @@ const HomePage = () => {
       {/* Hero — mobile */}
       <section className="md:hidden relative overflow-hidden bg-secondary">
         <img
-          src={heroMobile.url}
+          src={heroMobile}
           alt="IDEXCY 90% dark chocolate bar with cacao pod, beans and monk fruit"
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
