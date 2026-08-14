@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import heroBar from "@/assets/hero-bar.png";
-import heroMobile from "@/assets/hero-mobile.jpg.asset.json";
+import heroMobile from "@/assets/hero-mobile.jpg";
 import cacaoPod from "@/assets/cacao-pod-hands.png";
 import cacaoBeans from "@/assets/cacao-beans.jpg";
 import cacaoButter from "@/assets/cacao-butter.jpg";
