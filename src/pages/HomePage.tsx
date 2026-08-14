@@ -144,8 +144,15 @@ const HomePage = () => {
       </section>
 
 
-      {/* Claim strip */}
-      <section className="border-y border-border bg-background">
+      {/* Claim strip — mobile */}
+      <section className="md:hidden border-b border-border bg-background">
+        <p className="px-4 py-4 text-center text-[11px] tracking-[0.08em] text-muted-foreground">
+          {CLAIMS.map(({ label }) => label).join("  •  ")}
+        </p>
+      </section>
+
+      {/* Claim strip — desktop */}
+      <section className="hidden md:block border-y border-border bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-wrap items-center gap-x-12 gap-y-4">
           {CLAIMS.map(({ label, Icon }) => (
             <div key={label} className="flex items-center gap-3">
@@ -153,7 +160,6 @@ const HomePage = () => {
               <span className="text-xs tracking-[0.1em] text-muted-foreground">{label}</span>
             </div>
           ))}
-
         </div>
       </section>
 
