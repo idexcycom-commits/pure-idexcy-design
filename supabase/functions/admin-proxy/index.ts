@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
     let target = `${API_BASE}/${resource}`
     let init: RequestInit = { method: 'GET', headers: { 'Content-Type': 'application/json' } }
 
-    if (req.method === 'PUT') {
+    if (req.method === 'PUT' || req.method === 'PATCH' || req.method === 'POST') {
       const id = url.searchParams.get('id')
       const body = await req.json().catch(() => ({}))
       const status = (body as any)?.order_status
