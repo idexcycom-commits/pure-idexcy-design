@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://idexcy.lovable.app/sitemap.xml
+Sitemap: https://idexcy.com/sitemap.xml
