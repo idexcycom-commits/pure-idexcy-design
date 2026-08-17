@@ -5,37 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href="https://idexcy.lovable.app/" />
 
-    <title>IDEXCY | Pure Dark Chocolate with Monk Fruit — Sugar-Free, Made in India</title>
-    <meta name="description" content="IDEXCY: premium crafted dark chocolate with monk fruit. Sugar-free, no refined sugar, pure ingredients. Proudly made in India." />
-    <meta name="keywords" content="dark chocolate, sugar-free chocolate, pure chocolate, premium chocolate, crafted chocolate, made in India, monk fruit chocolate, no refined sugar, healthy chocolate, IDEXCY" />
+    <title>90% Dark Chocolate with Monk Fruit | IDEXCY — Kolkata</title>
+    <meta name="description" content="IDEXCY 90% dark chocolate sweetened with monk fruit. No refined sugar, no palm oil, clean label. Small-batch, made in India — shipping across Kolkata & West Bengal." />
+    <meta name="keywords" content="90% dark chocolate, monk fruit chocolate, sugar free dark chocolate, best dark chocolate in Kolkata, best dark chocolate in West Bengal, clean label chocolate, no refined sugar chocolate, premium dark chocolate India, IDEXCY" />
     <meta name="author" content="IDEXCY" />
     <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="IN-WB" />
+    <meta name="geo.placename" content="Kolkata" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="IDEXCY | Pure Dark Chocolate with Monk Fruit" />
-    <meta property="og:description" content="Premium crafted dark chocolate sweetened with monk fruit. Sugar-free, pure, and made in India." />
+    <meta property="og:site_name" content="IDEXCY" />
+    <meta property="og:title" content="90% Dark Chocolate with Monk Fruit | IDEXCY" />
+    <meta property="og:description" content="Sugar-free 90% dark chocolate sweetened with monk fruit. Clean label, small-batch, made in India." />
     <meta property="og:url" content="https://idexcy.lovable.app/" />
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="IDEXCY | Pure Dark Chocolate with Monk Fruit" />
-    <meta name="twitter:description" content="Sugar-free premium dark chocolate, crafted with monk fruit. Made in India." />
+    <meta name="twitter:title" content="90% Dark Chocolate with Monk Fruit | IDEXCY" />
+    <meta name="twitter:description" content="Sugar-free 90% dark chocolate with monk fruit. Clean label. Made in India." />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "IDEXCY Pure Dark Chocolate with Monk Fruit",
-      "description": "Premium crafted dark chocolate sweetened with monk fruit. Sugar-free, no refined sugar, pure ingredients. Made in India.",
-      "brand": {
-        "@type": "Brand",
-        "name": "IDEXCY"
-      },
-      "category": "Dark Chocolate",
-      "countryOfOrigin": "IN"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://idexcy.lovable.app/#brand",
+          "name": "IDEXCY",
+          "url": "https://idexcy.lovable.app/",
+          "email": "idexcy.com@gmail.com",
+          "sameAs": ["https://www.instagram.com/idexcy.co"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kolkata",
+            "addressRegion": "West Bengal",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://idexcy.lovable.app/#website",
+          "url": "https://idexcy.lovable.app/",
+          "name": "IDEXCY",
+          "publisher": { "@id": "https://idexcy.lovable.app/#brand" }
+        },
+        {
+          "@type": "Product",
+          "name": "IDEXCY 90% Dark Chocolate with Monk Fruit",
+          "description": "90% dark chocolate sweetened with monk fruit extract. No refined sugar, no palm oil, no preservatives. Clean label, small-batch, made in India.",
+          "brand": { "@id": "https://idexcy.lovable.app/#brand" },
+          "category": "Dark Chocolate",
+          "countryOfOrigin": "IN",
+          "areaServed": ["Kolkata", "West Bengal", "India"],
+          "offers": {
+            "@type": "Offer",
+            "price": "359",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://idexcy.lovable.app/product"
+          }
+        }
+      ]
     }
     </script>
   </head>
