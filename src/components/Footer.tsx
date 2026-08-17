@@ -24,6 +24,7 @@ const Footer = () => {
               <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
               <Link to="/product" className="text-sm text-muted-foreground hover:text-primary transition-colors">Product</Link>
               <Link to="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
+              <Link to="/return-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors">Return Policy</Link>
             </div>
           </div>
 
