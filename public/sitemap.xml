@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://idexcy.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://idexcy.com/product</loc><priority>0.9</priority></url>
-  <url><loc>https://idexcy.com/about</loc><priority>0.6</priority></url>
-  <url><loc>https://idexcy.com/return-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://idexcy.com/</loc></url>
+  <url><loc>https://idexcy.com/product</loc></url>
+  <url><loc>https://idexcy.com/about</loc></url>
+  <url><loc>https://idexcy.com/monk-fruit-chocolate</loc></url>
+  <url><loc>https://idexcy.com/90-percent-dark-chocolate</loc></url>
+  <url><loc>https://idexcy.com/sugar-free-dark-chocolate</loc></url>
+  <url><loc>https://idexcy.com/return-policy</loc></url>
 </urlset>
