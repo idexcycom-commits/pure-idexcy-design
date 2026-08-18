@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import AboutPage from "./pages/AboutPage";
+import SeoLandingPage from "./pages/SeoLandingPage";
 import NotFound from "./pages/NotFound";
 import AuthPage from "./pages/AuthPage";
 import CartPage from "./pages/CartPage";
@@ -36,6 +37,9 @@ const App = () => (
               <Route path="/" element={<HomePage />} />
               <Route path="/product" element={<ProductPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/monk-fruit-chocolate" element={<SeoLandingPage />} />
+              <Route path="/90-percent-dark-chocolate" element={<SeoLandingPage />} />
+              <Route path="/sugar-free-dark-chocolate" element={<SeoLandingPage />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />
