@@ -45,7 +45,8 @@ const DiscountBadge = ({ className = "" }: { className?: string }) => (
   <div
     className={`h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20 ${className}`}
   >
-    <span className="text-xl font-bold font-serif leading-none">28%</span>
+    <span  data-nosnippet
+  aria-label="28% discount"  className="text-xl font-bold font-serif leading-none">28%</span>
     <span className="text-[10px] uppercase tracking-wider font-medium">Discount</span>
   </div>
 );
