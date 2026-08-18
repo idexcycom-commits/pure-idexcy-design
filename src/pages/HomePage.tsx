@@ -47,7 +47,7 @@ const HomePage = () => {
           <p className="text-sm leading-relaxed text-cream/85 mb-6">We go beyond the cycle of compromise.<br />Real ingredients. Real impact.<br />Better for you. Better for the world.</p>
           <p className="text-sm text-cream/90 mb-8 flex items-center justify-center gap-2"><img src={fruit} width={26} height={26} alt="" className="inline-block object-contain" /><span>Sweetened with pure monk fruit extract.</span></p>
           <div className="flex flex-col gap-3">
-            <Link to="/product" className="bg-gold-gradient text-primary-foreground py-4 text-xs tracking-[0.25em] uppercase">Shop IDEXCY 90% Dark Chocolate</Link>
+            <Link to="/product" className="bg-gold-gradient text-primary-foreground py-4 text-xs tracking-[0.25em] uppercase">Shop 90% Dark Chocolate</Link>
             <Link to="/about" className="border border-cream/60 text-cream py-4 text-xs tracking-[0.25em] uppercase">Our Story</Link>
           </div>
         </div>
@@ -64,7 +64,7 @@ const HomePage = () => {
             <p className="text-sm leading-relaxed text-muted-foreground mb-6">We go beyond the cycle of compromise.<br />Real ingredients. Real impact.<br />Better for you. Better for the world.</p>
             <p className="text-sm text-foreground mb-10 flex items-start gap-3"><span className="text-accent text-lg leading-none"><img src={fruit} width={50} height={50} className="inline-block object-contain" style={{ display: 'inline-block', verticalAlign: 'middle' }} /></span><span>Sweetened with<br />pure monk fruit extract.</span></p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/product" className="bg-gold-gradient text-primary-foreground px-9 py-3.5 text-xs tracking-[0.2em] uppercase hover:opacity-90 transition-opacity">Shop IDEXCY 90% Dark Chocolate</Link>
+              <Link to="/product" className="bg-gold-gradient text-primary-foreground px-9 py-3.5 text-xs tracking-[0.2em] uppercase hover:opacity-90 transition-opacity">Shop Dark Chocolate</Link>
               <Link to="/about" className="border border-primary text-primary px-9 py-3.5 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-primary-foreground transition-colors">Our Story</Link>
             </div>
           </div>
