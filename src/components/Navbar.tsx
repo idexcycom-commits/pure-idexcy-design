@@ -24,15 +24,15 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border ">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 ">
-        <div className="flex items-center justify-between  h-14 md:h-20">
-          <Link to="/" className="flex flex-col leading-none">
-            <span className="text-xl md:text-2xl font-serif font-bold tracking-[0.3em] text-gold-gradient">
-              IDEXCY
-            </span>
-                <span className="text-[8px] tracking-[0.22em] uppercase text-muted-foreground mt-1">
-              Idea that exceeds the cycle
-            </span>
-          </Link>
+        <div className="flex items-center justify-between h-10 md:h-20">
+      <Link to="/" className="flex items-center">
+  <img
+    src="/idexcy.png"
+    alt="IDEXCY"
+    className="h-7 md:h-19 w-auto object-contain"
+  />
+</Link>
+          
 
 
           {/* Desktop */}
