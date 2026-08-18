@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -23,6 +24,33 @@ import { CartProvider } from "./hooks/useCart";
 
 const queryClient = new QueryClient();
 
+const NOINDEX_PATHS = new Set(["/auth", "/cart", "/checkout", "/profile", "/orders", "/admin"]);
+
+const SeoRouteMeta = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const shouldNoindex = NOINDEX_PATHS.has(pathname);
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.name = "robots";
+      document.head.appendChild(robots);
+    }
+    robots.content = shouldNoindex ? "noindex, nofollow" : "index, follow";
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `https://idexcy.com${pathname === "/" ? "/" : pathname}`;
+  }, [pathname]);
+
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -32,6 +60,7 @@ const App = () => (
         <AuthProvider>
           <CartProvider>
             <ScrollToTop />
+            <SeoRouteMeta />
             <Navbar />
             <Routes>
               <Route path="/" element={<HomePage />} />
