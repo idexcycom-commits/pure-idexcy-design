@@ -20,7 +20,6 @@ import {
 const IMAGES = [
   { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
   { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
-
 ];
 
 const PRODUCT = {
@@ -43,6 +42,8 @@ const BENEFITS = [
 
 const DiscountBadge = ({ className = "" }: { className?: string }) => (
   <div
+    data-nosnippet
+    aria-label="28% discount"
     className={`h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20 ${className}`}
   >
     <span  data-nosnippet
@@ -104,6 +105,53 @@ const ProductPage = () => {
   const { addItem } = useCart();
   const navigate = useNavigate();
   const [readMore, setReadMore] = useState(false);
+
+  useEffect(() => {
+    const title = "IDEXCY 90% Dark Chocolate with Monk Fruit | Sugar-Free";
+    const description =
+      "Shop IDEXCY 90% dark chocolate sweetened with monk fruit. No refined sugar, no palm oil, and no preservatives. Premium small-batch chocolate made in India.";
+    const canonicalUrl = "https://idexcy.com/product";
+
+    document.title = title;
+
+    const setMeta = (selector: string, attribute: "name" | "property", value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, selector.match(/=[\"']([^\"']+)[\"']/)?.[1] ?? "");
+        document.head.appendChild(element);
+      }
+      element.setAttribute("content", value);
+    };
+
+    setMeta('meta[name="description"]', "name", description);
+    setMeta('meta[property="og:title"]', "property", title);
+    setMeta('meta[property="og:description"]', "property", description);
+    setMeta('meta[property="og:url"]', "property", canonicalUrl);
+    setMeta('meta[name="twitter:title"]', "name", title);
+    setMeta('meta[name="twitter:description"]', "name", description);
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    return () => {
+      document.title = "90% Dark Chocolate with Monk Fruit | IDEXCY";
+      const homeDescription =
+        "IDEXCY 90% dark chocolate sweetened with monk fruit. No refined sugar, no palm oil, clean label. Small-batch, made in India — shipping across Kolkata & West Bengal.";
+      setMeta('meta[name="description"]', "name", homeDescription);
+      setMeta('meta[property="og:title"]', "property", "90% Dark Chocolate with Monk Fruit | IDEXCY");
+      setMeta('meta[property="og:description"]', "property", "Sugar-free 90% dark chocolate sweetened with monk fruit. Clean label, small-batch, made in India.");
+      setMeta('meta[property="og:url"]', "property", "https://idexcy.com/");
+      setMeta('meta[name="twitter:title"]', "name", "90% Dark Chocolate with Monk Fruit | IDEXCY");
+      setMeta('meta[name="twitter:description"]', "name", "Sugar-free 90% dark chocolate with monk fruit. Clean label. Made in India.");
+      if (canonical) canonical.href = "https://idexcy.com/";
+    };
+  }, []);
 
   const handleAdd = () => {
     addItem(PRODUCT);
