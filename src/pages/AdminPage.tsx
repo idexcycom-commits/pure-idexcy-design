@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import OrderDetails from "@/components/OrderDetails";
 import { useAuth } from "@/hooks/useAuth";
+import BlogManager from "@/components/admin/BlogManager";
 
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -13,7 +14,7 @@ const formatINR = (n: number) =>
     maximumFractionDigits: 0,
   }).format(Number(n) || 0);
 
-type Tab = "overview" | "users" | "products" | "orders";
+type Tab = "overview" | "users" | "products" | "orders" | "blogs";
 
 type ApiUser = {
   id?: number | string;
@@ -199,7 +200,7 @@ const AdminPage = () => {
 
           {/* Tabs */}
           <div className="flex gap-2 border-b border-border mb-8 overflow-x-auto">
-            {(["overview", "users", "products", "orders"] as Tab[]).map((t) => (
+            {(["overview", "users", "products", "orders", "blogs"] as Tab[]).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
@@ -290,6 +291,9 @@ const AdminPage = () => {
               </table>
             </ApiSection>
           )}
+
+          {/* Blogs */}
+          {!loading && tab === "blogs" && <BlogManager />}
 
           {/* Orders */}
           {!loading && tab === "orders" && (
