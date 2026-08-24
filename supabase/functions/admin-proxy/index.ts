@@ -1,7 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 const API_BASE = 'https://d1-server.idexcy-com.workers.dev/api/admin'
-const ALLOWED = new Set(['users', 'products', 'orders'])
+const ALLOWED = new Set(['users', 'products', 'orders', 'blogs'])
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -18,22 +18,36 @@ Deno.serve(async (req) => {
     let target = `${API_BASE}/${resource}`
     let init: RequestInit = { method: 'GET', headers: { 'Content-Type': 'application/json' } }
 
-    if (req.method === 'PUT' || req.method === 'PATCH' || req.method === 'POST') {
+    if (req.method === 'PUT' || req.method === 'PATCH' || req.method === 'POST' || req.method === 'DELETE') {
       const id = url.searchParams.get('id')
-      const body = await req.json().catch(() => ({}))
-      const status = (body as any)?.order_status
-      const VALID = ['Received', 'In Transit', 'Delivered', 'Unable to Reach']
-      if (!id || resource !== 'orders' || !VALID.includes(status)) {
-        return new Response(JSON.stringify({ ok: false, error: 'Invalid id or order_status' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        })
-      }
-      target = `${API_BASE}/orders/${encodeURIComponent(id)}/status`
-      init = {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ order_status: status }),
+      const body = (req.method === 'PUT' || req.method === 'POST' || req.method === 'PATCH')
+        ? await req.json().catch(() => ({}))
+        : undefined
+
+      if (resource === 'orders') {
+        const status = (body as any)?.order_status
+        const VALID = ['Received', 'In Transit', 'Delivered', 'Unable to Reach']
+        if (!id || !VALID.includes(status)) {
+          return new Response(JSON.stringify({ ok: false, error: 'Invalid id or order_status' }), {
+            status: 400,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          })
+        }
+        target = `${API_BASE}/orders/${encodeURIComponent(id)}/status`
+        init = {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_status: status }),
+        }
+      } else if (resource === 'blogs') {
+        target = id
+          ? `${API_BASE}/blogs/${encodeURIComponent(id)}`
+          : `${API_BASE}/blogs`
+        init = {
+          method: req.method,
+          headers: { 'Content-Type': 'application/json' },
+          ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+        }
       }
     }
 
