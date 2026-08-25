@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -81,28 +82,41 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-async function proxyRequest<T>(method: string, id?: string | number, body?: unknown) {
-  const query = new URLSearchParams({ resource: "blogs" });
-  if (id !== undefined) query.set("id", String(id));
+// The blog API is served by the same public origin as the website.
+// Using a relative URL avoids the old Supabase admin-proxy completely.
+const BLOG_API_URL = "/api/admin/blogs";
 
-  const res = await fetch(
-    `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-proxy?${query.toString()}`,
-    {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-      },
-      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+async function blogRequest<T>(
+  method: "GET" | "POST" | "PUT" | "DELETE",
+  id?: string | number,
+  body?: unknown,
+): Promise<T> {
+  const url = id === undefined ? BLOG_API_URL : `${BLOG_API_URL}/${encodeURIComponent(String(id))}`;
+
+  const response = await fetch(url, {
+    method,
+    headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+
+  const text = await response.text();
+  let json: any = {};
+
+  if (text) {
+    try {
+      json = JSON.parse(text);
+    } catch {
+      throw new Error(`Invalid server response (${response.status})`);
     }
-  );
-
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json?.ok === false) {
-    throw new Error(json?.error || json?.message || `Request failed (${res.status})`);
   }
-  return (json?.data ?? json) as T;
+
+  if (!response.ok || json?.success === false) {
+    throw new Error(
+      json?.message || json?.error || `Blog request failed (${response.status})`,
+    );
+  }
+
+  return json as T;
 }
 
 const BlogManager = () => {
@@ -115,17 +129,17 @@ const BlogManager = () => {
   const loadBlogs = async () => {
     setLoading(true);
     try {
-      const data = await proxyRequest<{ blogs?: ApiBlog[] }>("GET");
-      setBlogs(data.blogs ?? []);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to load blogs");
+      const data = await blogRequest<{ success: boolean; blogs?: ApiBlog[] }>("GET");
+      setBlogs(Array.isArray(data.blogs) ? data.blogs : []);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load blogs");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadBlogs();
+    void loadBlogs();
   }, []);
 
   const resetForm = () => {
@@ -135,8 +149,9 @@ const BlogManager = () => {
 
   const editBlog = async (id: string | number) => {
     try {
-      const data = await proxyRequest<{ blog?: ApiBlog }>("GET", id);
+      const data = await blogRequest<{ success: boolean; blog?: ApiBlog }>("GET", id);
       const blog = data.blog;
+
       if (!blog) throw new Error("Blog not found");
 
       setEditingId(id);
@@ -149,13 +164,15 @@ const BlogManager = () => {
         metaDescription: blog.meta_description ?? "",
         authorName: blog.author_name ?? "IDEXCY",
         status: blog.status === "published" ? "published" : "draft",
-        publishedAt: blog.published_at ? blog.published_at.slice(0, 16) : "",
+        publishedAt: blog.published_at
+          ? new Date(blog.published_at).toISOString().slice(0, 16)
+          : "",
         sections:
-          blog.sections?.map((s) => ({
-            id: s.id,
-            heading: s.heading ?? "",
-            content: s.content ?? "",
-            section_order: s.section_order,
+          blog.sections?.map((section) => ({
+            id: section.id,
+            heading: section.heading ?? "",
+            content: section.content ?? "",
+            section_order: section.section_order,
           })) ?? [{ heading: "", content: "" }],
         images:
           blog.images?.map((image) => ({
@@ -166,14 +183,16 @@ const BlogManager = () => {
           })) ?? [],
         tags: blog.tags?.map((tag) => tag.name) ?? [],
       });
+
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to load blog");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load blog");
     }
   };
 
-  const saveBlog = async (event: React.FormEvent) => {
+  const saveBlog = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     if (!form.title.trim() || !form.shortDescription.trim()) {
       toast.error("Title and short description are required");
       return;
@@ -186,6 +205,7 @@ const BlogManager = () => {
     }
 
     setSaving(true);
+
     try {
       const payload = {
         title: form.title.trim(),
@@ -219,17 +239,17 @@ const BlogManager = () => {
       };
 
       if (editingId === null) {
-        await proxyRequest("POST", undefined, payload);
+        await blogRequest("POST", undefined, payload);
         toast.success("Blog added successfully");
       } else {
-        await proxyRequest("PUT", editingId, payload);
+        await blogRequest("PUT", editingId, payload);
         toast.success("Blog updated successfully");
       }
 
       resetForm();
       await loadBlogs();
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to save blog");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to save blog");
     } finally {
       setSaving(false);
     }
@@ -239,12 +259,12 @@ const BlogManager = () => {
     if (!window.confirm("Delete this blog permanently?")) return;
 
     try {
-      await proxyRequest("DELETE", id);
-      setBlogs((current) => current.filter((blog) => blog.id !== id));
-      if (editingId === id) resetForm();
+      await blogRequest("DELETE", id);
+      setBlogs((current) => current.filter((blog) => String(blog.id) !== String(id)));
+      if (String(editingId) === String(id)) resetForm();
       toast.success("Blog deleted successfully");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to delete blog");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to delete blog");
     }
   };
 
@@ -252,7 +272,7 @@ const BlogManager = () => {
     setForm((current) => ({
       ...current,
       sections: current.sections.map((section, i) =>
-        i === index ? { ...section, ...patch } : section
+        i === index ? { ...section, ...patch } : section,
       ),
     }));
   };
@@ -261,7 +281,7 @@ const BlogManager = () => {
     setForm((current) => ({
       ...current,
       images: current.images.map((image, i) =>
-        i === index ? { ...image, ...patch } : image
+        i === index ? { ...image, ...patch } : image,
       ),
     }));
   };
@@ -270,7 +290,9 @@ const BlogManager = () => {
     <div className="space-y-10">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl font-serif">{editingId === null ? "Add Blog" : "Update Blog"}</h2>
+          <h2 className="text-2xl font-serif">
+            {editingId === null ? "Add Blog" : "Update Blog"}
+          </h2>
           <p className="text-sm text-muted-foreground mt-1">
             Create structured articles with sections, images and tags.
           </p>
@@ -287,11 +309,11 @@ const BlogManager = () => {
           <Field label="Title">
             <Input
               value={form.title}
-              onChange={(e) =>
+              onChange={(event) =>
                 setForm((current) => ({
                   ...current,
-                  title: e.target.value,
-                  slug: current.slug ? current.slug : slugify(e.target.value),
+                  title: event.target.value,
+                  slug: current.slug ? current.slug : slugify(event.target.value),
                 }))
               }
               placeholder="Why Dark Chocolate Is Different"
@@ -301,7 +323,9 @@ const BlogManager = () => {
           <Field label="Slug">
             <Input
               value={form.slug}
-              onChange={(e) => setForm((current) => ({ ...current, slug: slugify(e.target.value) }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, slug: slugify(event.target.value) }))
+              }
               placeholder="why-dark-chocolate-is-different"
             />
           </Field>
@@ -310,7 +334,9 @@ const BlogManager = () => {
         <Field label="Short Description">
           <Textarea
             value={form.shortDescription}
-            onChange={(e) => setForm((current) => ({ ...current, shortDescription: e.target.value }))}
+            onChange={(event) =>
+              setForm((current) => ({ ...current, shortDescription: event.target.value }))
+            }
             rows={4}
             required
           />
@@ -320,14 +346,18 @@ const BlogManager = () => {
           <Field label="Featured Image URL">
             <Input
               value={form.featuredImageUrl}
-              onChange={(e) => setForm((current) => ({ ...current, featuredImageUrl: e.target.value }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, featuredImageUrl: event.target.value }))
+              }
               placeholder="https://..."
             />
           </Field>
           <Field label="Author">
             <Input
               value={form.authorName}
-              onChange={(e) => setForm((current) => ({ ...current, authorName: e.target.value }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, authorName: event.target.value }))
+              }
             />
           </Field>
         </div>
@@ -373,12 +403,12 @@ const BlogManager = () => {
                 </div>
                 <Input
                   value={section.heading}
-                  onChange={(e) => updateSection(index, { heading: e.target.value })}
+                  onChange={(event) => updateSection(index, { heading: event.target.value })}
                   placeholder="Section heading"
                 />
                 <Textarea
                   value={section.content}
-                  onChange={(e) => updateSection(index, { content: e.target.value })}
+                  onChange={(event) => updateSection(index, { content: event.target.value })}
                   placeholder="Paragraph content..."
                   rows={6}
                 />
@@ -405,18 +435,21 @@ const BlogManager = () => {
           </div>
           <div className="space-y-4">
             {form.images.map((image, index) => (
-              <div key={index} className="border border-border p-4 grid md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
+              <div
+                key={index}
+                className="border border-border p-4 grid md:grid-cols-[1fr_1fr_auto] gap-4 items-end"
+              >
                 <Field label={`Image ${index + 1} URL`}>
                   <Input
                     value={image.image_url}
-                    onChange={(e) => updateImage(index, { image_url: e.target.value })}
+                    onChange={(event) => updateImage(index, { image_url: event.target.value })}
                     placeholder="https://..."
                   />
                 </Field>
                 <Field label="Alt Text">
                   <Input
                     value={image.alt_text}
-                    onChange={(e) => updateImage(index, { alt_text: e.target.value })}
+                    onChange={(event) => updateImage(index, { alt_text: event.target.value })}
                     placeholder="Description of the image"
                   />
                 </Field>
@@ -459,13 +492,16 @@ const BlogManager = () => {
           </div>
           <Input
             placeholder="Type a tag and press Enter"
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                const value = e.currentTarget.value.trim();
-                if (value && !form.tags.some((tag) => tag.toLowerCase() === value.toLowerCase())) {
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                const value = event.currentTarget.value.trim();
+                if (
+                  value &&
+                  !form.tags.some((tag) => tag.toLowerCase() === value.toLowerCase())
+                ) {
                   setForm((current) => ({ ...current, tags: [...current.tags, value] }));
-                  e.currentTarget.value = "";
+                  event.currentTarget.value = "";
                 }
               }
             }}
@@ -476,10 +512,10 @@ const BlogManager = () => {
           <Field label="Status">
             <select
               value={form.status}
-              onChange={(e) =>
+              onChange={(event) =>
                 setForm((current) => ({
                   ...current,
-                  status: e.target.value as BlogForm["status"],
+                  status: event.target.value as BlogForm["status"],
                 }))
               }
               className="w-full h-10 border border-border bg-background px-3 text-sm"
@@ -492,7 +528,9 @@ const BlogManager = () => {
             <Input
               type="datetime-local"
               value={form.publishedAt}
-              onChange={(e) => setForm((current) => ({ ...current, publishedAt: e.target.value }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, publishedAt: event.target.value }))
+              }
               disabled={form.status !== "published"}
             />
           </Field>
@@ -507,13 +545,17 @@ const BlogManager = () => {
           <Field label="Meta Title">
             <Input
               value={form.metaTitle}
-              onChange={(e) => setForm((current) => ({ ...current, metaTitle: e.target.value }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, metaTitle: event.target.value }))
+              }
             />
           </Field>
           <Field label="Meta Description">
             <Textarea
               value={form.metaDescription}
-              onChange={(e) => setForm((current) => ({ ...current, metaDescription: e.target.value }))}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, metaDescription: event.target.value }))
+              }
               rows={3}
             />
           </Field>
@@ -555,21 +597,30 @@ const BlogManager = () => {
                       <div className="text-xs text-muted-foreground mt-1">/blog/{blog.slug}</div>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="text-xs uppercase tracking-wider">{blog.status ?? "draft"}</span>
+                      <span className="text-xs uppercase tracking-wider">
+                        {blog.status ?? "draft"}
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-muted-foreground">
-                      {blog.published_at ? new Date(blog.published_at).toLocaleDateString() : "—"}
+                      {blog.published_at
+                        ? new Date(blog.published_at).toLocaleDateString()
+                        : "—"}
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex justify-end gap-2">
-                        <Button type="button" variant="outline" size="sm" onClick={() => editBlog(blog.id)}>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => void editBlog(blog.id)}
+                        >
                           <Pencil size={14} /> Edit
                         </Button>
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          onClick={() => deleteBlog(blog.id)}
+                          onClick={() => void deleteBlog(blog.id)}
                           className="hover:text-destructive hover:border-destructive"
                         >
                           <Trash2 size={14} /> Delete
@@ -587,7 +638,7 @@ const BlogManager = () => {
   );
 };
 
-const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
+const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="space-y-2">
     <Label className="text-xs uppercase tracking-widest text-muted-foreground">{label}</Label>
     {children}
