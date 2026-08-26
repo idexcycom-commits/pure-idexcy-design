@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import AboutPage from "./pages/AboutPage";
+import BlogPage from "./pages/BlogPage";
 import SeoLandingPage from "./pages/SeoLandingPage";
 import NotFound from "./pages/NotFound";
 import AuthPage from "./pages/AuthPage";
@@ -30,7 +31,7 @@ const SeoRouteMeta = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const shouldNoindex = NOINDEX_PATHS.has(pathname);
+    const shouldNoindex = NOINDEX_PATHS.has(pathname) || pathname === "/admin" || pathname.startsWith("/admin/");
     let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -66,6 +67,8 @@ const App = () => (
               <Route path="/" element={<HomePage />} />
               <Route path="/product" element={<ProductPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPage />} />
               <Route path="/monk-fruit-chocolate" element={<SeoLandingPage />} />
               <Route path="/90-percent-dark-chocolate" element={<SeoLandingPage />} />
               <Route path="/sugar-free-dark-chocolate" element={<SeoLandingPage />} />
