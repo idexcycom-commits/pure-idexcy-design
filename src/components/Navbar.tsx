@@ -12,101 +12,60 @@ const Navbar = () => {
   const links = [
     { to: "/", label: "Home" },
     { to: "/product", label: "Product" },
+    { to: "/blog", label: "Blog" },
     { to: "/about", label: "About" },
     { to: "/cart", label: "My Cart" },
   ];
 
+  const isActive = (to: string) => to === "/blog" ? location.pathname === "/blog" || location.pathname.startsWith("/blog/") : location.pathname === to;
   const linkClass = (active: boolean) =>
-    `text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
-      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
-    }`;
+    `text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`;
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border ">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 ">
         <div className="flex items-center justify-between h-10 md:h-20">
-      <Link to="/" className="flex items-center">
-  <img
-    src="/idexcy.png"
-    alt="IDEXCY"
-    className="h-7 md:h-19 w-auto object-contain"
-  />
-</Link>
-          
+          <Link to="/" className="flex items-center">
+            <img src="/idexcy.png" alt="IDEXCY" className="h-7 md:h-19 w-auto object-contain" />
+          </Link>
 
-
-          {/* Desktop */}
           <div className="hidden md:flex items-center gap-8">
             {links.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                className={linkClass(location.pathname === to)}
-              >
-                {label}
-              </Link>
+              <Link key={to} to={to} className={linkClass(isActive(to))}>{label}</Link>
             ))}
-            
+
             {user && (
-              <Link
-                to="/orders"
-                className={linkClass(location.pathname === "/orders")}
-              >
-                My Orders
-              </Link>
+              <Link to="/orders" className={linkClass(location.pathname === "/orders")}>My Orders</Link>
             )}
             <Link
               to={user ? "/profile" : "/auth"}
-              className={linkClass(
-                location.pathname === "/profile" || location.pathname === "/auth"
-              )}
+              className={linkClass(location.pathname === "/profile" || location.pathname === "/auth")}
             >
               {user ? "Profile" : "Login"}
             </Link>
           </div>
 
-          {/* Mobile actions */}
           <div className="md:hidden flex items-center gap-5">
             <CartIcon />
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-foreground"
-              aria-label="Toggle menu"
-            >
+            <button onClick={() => setIsOpen(!isOpen)} className="text-foreground" aria-label="Toggle menu">
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden pb-6 animate-fade-in">
             {links.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                onClick={() => setIsOpen(false)}
-                className={`block py-3 ${linkClass(location.pathname === to)}`}
-              >
-                {label}
-              </Link>
+              <Link key={to} to={to} onClick={() => setIsOpen(false)} className={`block py-3 ${linkClass(isActive(to))}`}>{label}</Link>
             ))}
-            
+
             {user && (
-              <Link
-                to="/orders"
-                onClick={() => setIsOpen(false)}
-                className={`block py-3 ${linkClass(location.pathname === "/orders")}`}
-              >
-                My Orders
-              </Link>
-            )} 
+              <Link to="/orders" onClick={() => setIsOpen(false)} className={`block py-3 ${linkClass(location.pathname === "/orders")}`}>My Orders</Link>
+            )}
             <Link
               to={user ? "/profile" : "/auth"}
               onClick={() => setIsOpen(false)}
-              className={`block py-3 ${linkClass(
-                location.pathname === "/profile" || location.pathname === "/auth"
-              )}`}
+              className={`block py-3 ${linkClass(location.pathname === "/profile" || location.pathname === "/auth")}`}
             >
               {user ? "Profile" : "Login"}
             </Link>
