@@ -49,7 +49,11 @@ const setMeta = (name: string, content: string, property = false) => {
   element.content = content;
 };
 
-const setLink = (rel: string, href: string) => { let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`); if (!el) { el = document.createElement("link"); el.rel = rel; document.head.appendChild(el); } el.href = href; };\n\nconst setStructuredData = (data: Record<string, unknown>) => { const id = "idexcy-blog-structured-data"; let el = document.getElementById(id) as HTMLScriptElement | null; if (!el) { el = document.createElement("script"); el.id = id; el.type = "application/ld+json"; document.head.appendChild(el); } el.textContent = JSON.stringify(data); };\n\nconst BlogPage = () => {
+const setLink = (rel: string, href: string) => { let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`); if (!el) { el = document.createElement("link"); el.rel = rel; document.head.appendChild(el); } el.href = href; };
+
+const setStructuredData = (data: Record<string, unknown>) => { const id = "idexcy-blog-structured-data"; let el = document.getElementById(id) as HTMLScriptElement | null; if (!el) { el = document.createElement("script"); el.id = id; el.type = "application/ld+json"; document.head.appendChild(el); } el.textContent = JSON.stringify(data); };
+
+const BlogPage = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [blog, setBlog] = useState<Blog | null>(null);
@@ -84,15 +88,39 @@ const setLink = (rel: string, href: string) => { let el = document.head.querySel
 
   useEffect(() => {
     if (slug && blog) {
-      document.title = blog.meta_title || `${blog.title} | IDEXCY Blog`;
-      setMeta("description", blog.meta_description || blog.short_description || "Read the latest from IDEXCY.");
+      const seoTitle = blog.meta_title || `${blog.title} | IDEXCY Blog`;
+      const seoDescription = blog.meta_description || blog.short_description || "Read the latest from IDEXCY.";
+      const canonicalUrl = `https://idexcy.com/blog/${blog.slug}`;
+      const keywords = Array.from(new Set([
+        blog.title,
+        ...(blog.tags || []).map((tag) => tag.name),
+        "IDEXCY",
+        "chocolate",
+        "cacao"
+      ])).join(", ");
+
+      document.title = seoTitle;
+      setMeta("description", seoDescription);
+      setMeta("keywords", keywords);
+      setMeta("robots", "index, follow, max-image-preview:large");
+      setLink("canonical", canonicalUrl);
       setMeta("og:title", seoTitle, true);
       setMeta("og:description", seoDescription, true);
       setMeta("og:url", canonicalUrl, true);
-      const imageUrl = blog.featured_image_url || "https://idexcy.com/og-image.png";\n      setMeta("og:image", imageUrl, true);\n      setMeta("og:type", "article", true);\n      setMeta("twitter:card", "summary_large_image");\n      setMeta("twitter:title", seoTitle);\n      setMeta("twitter:description", seoDescription);\n      setMeta("twitter:image", imageUrl);\n      setStructuredData({ "@context": "https://schema.org", "@type": "BlogPosting", headline: blog.title, description: seoDescription, image: imageUrl, url: canonicalUrl, datePublished: blog.published_at || blog.created_at, author: { "@type": "Person", name: blog.author_name || "IDEXCY" }, publisher: { "@type": "Organization", name: "IDEXCY", url: "https://idexcy.com" }, keywords: (blog.tags || []).map(tag => tag.name).join(", ") });
+      const imageUrl = blog.featured_image_url || "https://idexcy.com/og-image.png";
+      setMeta("og:image", imageUrl, true);
+      setMeta("og:type", "article", true);
+      setMeta("twitter:card", "summary_large_image");
+      setMeta("twitter:title", seoTitle);
+      setMeta("twitter:description", seoDescription);
+      setMeta("twitter:image", imageUrl);
+      setStructuredData({ "@context": "https://schema.org", "@type": "BlogPosting", headline: blog.title, description: seoDescription, image: imageUrl, url: canonicalUrl, datePublished: blog.published_at || blog.created_at, author: { "@type": "Person", name: blog.author_name || "IDEXCY" }, publisher: { "@type": "Organization", name: "IDEXCY", url: "https://idexcy.com" }, keywords: (blog.tags || []).map(tag => tag.name).join(", ") });
     } else {
       document.title = "IDEXCY Blog | Chocolate, Cacao & Wellness";
-      setMeta("description", "Explore IDEXCY articles about dark chocolate, cacao, monk fruit, ingredients and thoughtful food choices.");\n      setMeta("keywords", "IDEXCY blog, chocolate, dark chocolate, cacao, monk fruit, wellness, better ingredients");\n      setMeta("robots", "index, follow");\n      setLink("canonical", "https://idexcy.com/blog");
+      setMeta("description", "Explore IDEXCY articles about dark chocolate, cacao, monk fruit, ingredients and thoughtful food choices.");
+      setMeta("keywords", "IDEXCY blog, chocolate, dark chocolate, cacao, monk fruit, wellness, better ingredients");
+      setMeta("robots", "index, follow");
+      setLink("canonical", "https://idexcy.com/blog");
       setMeta("og:title", "IDEXCY Blog", true);
       setMeta("og:description", "Explore the latest from IDEXCY.", true);
       setMeta("og:url", "https://idexcy.com/blog", true);
