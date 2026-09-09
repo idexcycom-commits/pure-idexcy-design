@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import flatlayPack from "@/assets/idexcy-flatlay-pack.jpg";
 import packFront from "@/assets/idexcy-pack-front.jpg";
-import packBack from "@/assets/idexcy-pack-back.jpg";
+import packBack from "@/assets/idexcy-pack-back.png";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
