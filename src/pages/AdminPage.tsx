@@ -39,8 +39,13 @@ type ApiOrder = {
   user_id?: number | string;
   customer_name?: string;
   customer_email?: string;
+  name?: string;
+  email?: string;
   total?: number;
+  amount?: number;
   status?: string;
+  order_status?: string;
+  payment_status?: string;
   created_at?: string;
   items?: unknown;
 };
@@ -145,7 +150,7 @@ const AdminPage = () => {
     () =>
       orders
         .filter((o) => (o.status ?? "").toLowerCase() !== "cancelled")
-        .reduce((s, o) => s + (Number(o.total) || 0), 0),
+        .reduce((s, o) => s + (Number(o.amount ?? o.total) || 0), 0),
     [orders]
   );
 
@@ -320,9 +325,9 @@ const AdminPage = () => {
                         {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
                       </td>
                       <td className="px-4 py-3">
-                        <div>{o.customer_name ?? `User #${o.user_id ?? "—"}`}</div>
-                        {o.customer_email && (
-                          <div className="text-xs text-muted-foreground">{o.customer_email}</div>
+                        <div>{o.customer_name ?? o.name ?? `User #${o.user_id ?? "—"}`}</div>
+                        {(o.customer_email ?? o.email) && (
+                          <div className="text-xs text-muted-foreground">{o.customer_email ?? o.email}</div>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">{formatINR(Number((o as any).amount ?? o.total) || 0)}</td>
