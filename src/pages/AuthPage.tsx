@@ -104,7 +104,7 @@ const AuthPage = () => {
                 maxLength={6}
                 required
                 value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\\D/g, "").slice(0, 6))}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 className="mt-2 h-11 tracking-[0.4em] text-center"
                 placeholder="------"
               />
