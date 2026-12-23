@@ -193,8 +193,8 @@ const CheckoutPage = () => {
               throw new Error(orderResult?.error || `Order could not be saved (${orderRes.status}). Contact support with payment ID ${response.razorpay_payment_id}.`);
             }
             clear();
-            setPlacedOrderId(order.id);
-            toast.success(`Order placed — ${order.id}`);
+            setPlacedOrderId(String(orderResult.orderId ?? order.id));
+            toast.success(`Order placed — ${orderResult.orderId ?? order.id}`);
             setPlaced(true);
           } catch (e) {
             console.error(e);
