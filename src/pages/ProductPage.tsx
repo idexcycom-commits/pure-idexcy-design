@@ -14,7 +14,7 @@ const IMAGES = [
   { src: packFront, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack front" },
   { src: packBack, alt: "IDEXCY 90% Dark Chocolate with Monk Fruit — pack back with ingredients" },
 ];
-const PRODUCT = { id: "idexcy-dark-monkfruit-90", name: "IDEXCY 90% Dark Chocolate with Monk Fruit", price: 359, originalPrice: 499, image: packFront };
+const PRODUCT = { id: "1", name: "IDEXCY 90% Dark Chocolate with Monk Fruit", price: 359, originalPrice: 499, image: packFront };
 const BENEFITS = ["Zero refined sugar", "90% cocoa content", "Rich in antioxidants & flavonoids", "No preservatives or artificial flavors"];
 
 const DiscountBadge = ({ className = "" }: { className?: string }) => <div data-nosnippet aria-label="28% discount" className={`h-20 w-20 rounded-full bg-destructive text-destructive-foreground flex flex-col items-center justify-center animate-slow-zoom shadow-lg shadow-destructive/20 ${className}`}><span data-nosnippet className="text-xl font-bold font-serif leading-none">28%</span><span className="text-[10px] uppercase tracking-wider font-medium">Discount</span></div>;

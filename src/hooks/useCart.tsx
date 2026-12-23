@@ -26,7 +26,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     if (typeof window === "undefined") return [];
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      if (!raw) return [];
+      const saved = JSON.parse(raw);
+      if (!Array.isArray(saved)) return [];
+      // Migrate carts created before the D1 product ID was connected.
+      return saved.map((item) =>
+        item?.id === "idexcy-dark-monkfruit-90" ? { ...item, id: "1" } : item
+      );
     } catch {
       return [];
     }

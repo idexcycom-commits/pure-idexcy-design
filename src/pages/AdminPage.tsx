@@ -55,7 +55,7 @@ async function fetchJson<T>(resource: "users" | "products" | "orders", token: st
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || json?.ok === false) return { data: null, error: json?.error || `Request failed (${res.status})` };
+    if (!res.ok || json?.success === false || json?.ok === false) return { data: null, error: json?.message || json?.error || `Request failed (${res.status})` };
     return { data: (json?.data ?? json) as T, error: null };
   } catch (e) {
     return { data: null, error: e instanceof Error ? e.message : "Network error" };
@@ -71,7 +71,7 @@ async function updateOrderStatus(id: string | number, order_status: string, toke
     body: JSON.stringify({ order_status }),
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok || json?.ok === false) throw new Error(json?.error || `Request failed (${res.status})`);
+  if (!res.ok || json?.success === false || json?.ok === false) throw new Error(json?.message || json?.error || `Request failed (${res.status})`);
   return json;
 }
 
@@ -132,7 +132,7 @@ const AdminPage = () => {
   const revenue = useMemo(
     () =>
       orders
-        .filter((o) => (o.status ?? "").toLowerCase() !== "cancelled")
+        .filter((o) => (o.order_status ?? o.status ?? "").toLowerCase() !== "cancelled")
         .reduce((s, o) => s + (Number(o.amount ?? o.total) || 0), 0),
     [orders]
   );

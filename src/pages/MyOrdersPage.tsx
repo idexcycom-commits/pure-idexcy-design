@@ -27,11 +27,11 @@ const MyOrdersPage = () => {
     (async () => {
       setLoading(true); setError(null);
       try {
-        const res = await fetch(`/api/orders?userId=${encodeURIComponent(String(user.id))}`, {
+        const res = await fetch("/api/orders", {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || json?.ok === false) throw new Error(json?.error || `Request failed (${res.status})`);
+        if (!res.ok || json?.success === false || json?.ok === false) throw new Error(json?.message || json?.error || `Request failed (${res.status})`);
         const data = json?.data ?? json;
         setOrders(Array.isArray(data) ? data : data?.orders ?? []);
       } catch (e) { setError(e instanceof Error ? e.message : "Failed to load orders"); }
