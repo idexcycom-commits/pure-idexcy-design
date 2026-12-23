@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 const STORAGE_KEY = "idexcy_auth";
 
@@ -10,11 +9,7 @@ export type AuthUser = {
   [key: string]: any;
 };
 
-type StoredAuth = {
-  user: AuthUser;
-  token?: string;
-};
-
+type StoredAuth = { user: AuthUser; token?: string };
 type AuthCtx = {
   user: AuthUser | null;
   token: string | null;
@@ -26,27 +21,22 @@ type AuthCtx = {
 };
 
 const Ctx = createContext<AuthCtx>({
-  user: null,
-  token: null,
-  loading: true,
+  user: null, token: null, loading: true,
   signIn: async () => {},
   signUp: async () => ({ needsVerification: true }),
   verifyEmail: async () => {},
   signOut: async () => {},
 });
 
-const callAuthApi = async (body: Record<string, string>) => {
-  const { data, error } = await supabase.functions.invoke("auth-proxy", { body });
-
-  if (error) {
-    throw new Error(error.message || "Authentication service is unavailable");
-  }
-
-  if (!data?.ok) {
-    throw new Error(data?.error || "Authentication failed");
-  }
-
-  return data.data ?? {};
+const callAuthApi = async ({ action, ...payload }: Record<string, string>) => {
+  const res = await fetch(`/api/${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.error || data?.message || `Request failed (${res.status})`);
+  return data;
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -62,9 +52,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(parsed.user ?? null);
         setToken(parsed.token ?? null);
       }
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore invalid local storage */ }
     setLoading(false);
   }, []);
 
@@ -82,7 +70,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUp = async (name: string, email: string, password: string) => {
     const data = await callAuthApi({ action: "register", name, email, password });
-    // Server sends an OTP to the email — do not sign the user in yet.
     if (data?.verified === true && data?.token) {
       persist(data.user ?? { name, email }, data.token);
       return { needsVerification: false };
@@ -92,8 +79,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const verifyEmail = async (email: string, code: string) => {
     const data = await callAuthApi({ action: "verify-email", email, code });
-    const u: AuthUser = data.user ?? { email };
-    persist(u, data.token);
+    persist(data.user ?? { email }, data.token);
   };
 
   const signOut = async () => {
@@ -102,11 +88,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.removeItem(STORAGE_KEY);
   };
 
-  return (
-    <Ctx.Provider value={{ user, token, loading, signIn, signUp, verifyEmail, signOut }}>
-      {children}
-    </Ctx.Provider>
-  );
+  return <Ctx.Provider value={{ user, token, loading, signIn, signUp, verifyEmail, signOut }}>{children}</Ctx.Provider>;
 };
 
 export const useAuth = () => useContext(Ctx);
