@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import OrderDetails from "@/components/OrderDetails";
 import { useAuth } from "@/hooks/useAuth";
@@ -50,22 +49,13 @@ type ApiOrder = {
   items?: unknown;
 };
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
-
 async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<{ data: T | null; error: string | null }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-proxy?resource=${resource}`, {
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
+    const res = await fetch(`/api/admin/${resource}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || json?.ok === false) {
-      return { data: null, error: json?.error || `Request failed (${res.status})` };
-    }
+    if (!res.ok || json?.ok === false) return { data: null, error: json?.error || `Request failed (${res.status})` };
     return { data: (json?.data ?? json) as T, error: null };
   } catch (e) {
     return { data: null, error: e instanceof Error ? e.message : "Network error" };
@@ -74,26 +64,19 @@ async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<
 
 const ORDER_STATUSES = ["Received", "In Transit", "Delivered", "Unable to Reach"] as const;
 
-async function updateOrderStatus(id: string | number, order_status: string) {
-  const res = await fetch(
-    `${SUPABASE_URL}/functions/v1/admin-proxy?resource=orders&id=${encodeURIComponent(String(id))}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
-      body: JSON.stringify({ order_status }),
-    }
-  );
+async function updateOrderStatus(id: string | number, order_status: string, token: string | null) {
+  const res = await fetch(`/api/admin/orders/${encodeURIComponent(String(id))}/status`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify({ order_status }),
+  });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json?.ok === false) throw new Error(json?.error || `Request failed (${res.status})`);
   return json;
 }
 
 const AdminPage = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const isAdmin =
     user?.is_admin === true || user?.is_admin === 1 || user?.is_admin === "1";
   const [tab, setTab] = useState<Tab>("overview");
@@ -112,7 +95,7 @@ const AdminPage = () => {
       cur.map((o) => (o.id === id ? { ...o, order_status: status, status } : o))
     );
     try {
-      await updateOrderStatus(id, status);
+      await updateOrderStatus(id, status, token);
       toast.success(`Order #${id} marked "${status}"`);
     } catch (e) {
       setOrders(prev);
@@ -200,7 +183,7 @@ const AdminPage = () => {
             </button>
           </div>
           <p className="text-muted-foreground text-sm mb-10">
-            Live data from the IDEXCY backend. Access is currently open — add restrictions later.
+            Live data from the IDEXCY backend.
           </p>
 
           {/* Tabs */}
