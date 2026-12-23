@@ -36,7 +36,7 @@ const slugify = (value: string) => value.toLowerCase().trim()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 // IMPORTANT: this is the deployed Cloudflare Worker URL that is known to work in Postman.
-const BLOG_API_URL = "/api/admin/blogs";
+const BLOG_API_URL = "https://d1-server.idexcy-com.workers.dev/api/admin/blogs";
 
 async function blogRequest<T>(method: "GET" | "POST" | "PUT" | "DELETE", token: string | null, id?: string | number, body?: unknown): Promise<T> {
   const url = id === undefined ? BLOG_API_URL : `${BLOG_API_URL}/${encodeURIComponent(String(id))}`;
