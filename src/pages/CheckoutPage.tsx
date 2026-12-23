@@ -123,12 +123,9 @@ const CheckoutPage = () => {
 
       const createRes = await fetch("/api/razorpay/create-order", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({
-          amount: subtotal,
-          currency: "INR",
-          receipt: `idexcy_${Date.now()}`,
-          notes: { customer_name: customer?.name ?? "", customer_email: customer?.email ?? "", customer_phone: customer?.phone ?? "" },
+          items: items.map((i) => ({ productId: Number(i.id), quantity: i.quantity })),
         }),
       });
       const data = await createRes.json().catch(() => ({}));
@@ -155,7 +152,7 @@ const CheckoutPage = () => {
           try {
             const verifyRes = await fetch("/api/razorpay/verify", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
               body: JSON.stringify(response),
             });
             const v = await verifyRes.json().catch(() => ({}));
