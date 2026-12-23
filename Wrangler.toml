@@ -6,8 +6,12 @@ compatibility_date = "2026-07-02"
 directory = "dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/BLOGS/*"]
+run_worker_first = ["/BLOGS/*", "/api/*"]
 
 [[r2_buckets]]
 binding = "IMAGES"
 bucket_name = "idexcy-images"
+
+[[services]]
+binding = "API"
+service = "d1-server"

@@ -100,9 +100,11 @@ const AuthPage = () => {
                 id="code"
                 inputMode="numeric"
                 autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
                 required
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 className="mt-2 h-11 tracking-[0.4em] text-center"
                 placeholder="------"
               />

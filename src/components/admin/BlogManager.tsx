@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { useAuth } from "@/hooks/useAuth";
 
 export type BlogSection = { id?: number; heading: string; content: string; section_order?: number };
 export type BlogImage = { id?: number; image_url: string; alt_text: string; image_order?: number };
@@ -37,11 +38,11 @@ const slugify = (value: string) => value.toLowerCase().trim()
 // IMPORTANT: this is the deployed Cloudflare Worker URL that is known to work in Postman.
 const BLOG_API_URL = "https://d1-server.idexcy-com.workers.dev/api/admin/blogs";
 
-async function blogRequest<T>(method: "GET" | "POST" | "PUT" | "DELETE", id?: string | number, body?: unknown): Promise<T> {
+async function blogRequest<T>(method: "GET" | "POST" | "PUT" | "DELETE", token: string | null, id?: string | number, body?: unknown): Promise<T> {
   const url = id === undefined ? BLOG_API_URL : `${BLOG_API_URL}/${encodeURIComponent(String(id))}`;
   const response = await fetch(url, {
     method,
-    headers: { Accept: "application/json", ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
+    headers: { Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
   const text = await response.text();
@@ -52,6 +53,7 @@ async function blogRequest<T>(method: "GET" | "POST" | "PUT" | "DELETE", id?: st
 }
 
 const BlogManager = () => {
+  const { token } = useAuth();
   const [blogs, setBlogs] = useState<ApiBlog[]>([]);
   const [form, setForm] = useState<BlogForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | number | null>(null);
@@ -61,18 +63,18 @@ const BlogManager = () => {
   const loadBlogs = async () => {
     setLoading(true);
     try {
-      const data = await blogRequest<{ success: boolean; blogs?: ApiBlog[] }>("GET");
+      const data = await blogRequest<{ success: boolean; blogs?: ApiBlog[] }>("GET", token);
       setBlogs(Array.isArray(data.blogs) ? data.blogs : []);
     } catch (error) { toast.error(error instanceof Error ? error.message : "Failed to load blogs"); }
     finally { setLoading(false); }
   };
-  useEffect(() => { void loadBlogs(); }, []);
+  useEffect(() => { void loadBlogs(); }, [token]);
 
   const resetForm = () => { setEditingId(null); setForm(emptyForm()); };
 
   const editBlog = async (id: string | number) => {
     try {
-      const data = await blogRequest<{ success: boolean; blog?: ApiBlog }>("GET", id);
+      const data = await blogRequest<{ success: boolean; blog?: ApiBlog }>("GET", token, id);
       const blog = data.blog; if (!blog) throw new Error("Blog not found");
       setEditingId(id);
       setForm({
@@ -106,8 +108,8 @@ const BlogManager = () => {
         images: form.images.filter(i => i.image_url.trim()).map((i, index) => ({ imageUrl: i.image_url.trim(), altText: i.alt_text.trim(), imageOrder: index })),
         tags: form.tags.map(t => t.trim()).filter(Boolean),
       };
-      if (editingId === null) { await blogRequest("POST", undefined, payload); toast.success("Blog added successfully"); }
-      else { await blogRequest("PUT", editingId, payload); toast.success("Blog updated successfully"); }
+      if (editingId === null) { await blogRequest("POST", token, undefined, payload); toast.success("Blog added successfully"); }
+      else { await blogRequest("PUT", token, editingId, payload); toast.success("Blog updated successfully"); }
       resetForm(); await loadBlogs();
     } catch (error) { toast.error(error instanceof Error ? error.message : "Failed to save blog"); }
     finally { setSaving(false); }
@@ -115,7 +117,7 @@ const BlogManager = () => {
 
   const deleteBlog = async (id: string | number) => {
     if (!window.confirm("Delete this blog permanently?")) return;
-    try { await blogRequest("DELETE", id); setBlogs(current => current.filter(b => String(b.id) !== String(id))); if (String(editingId) === String(id)) resetForm(); toast.success("Blog deleted successfully"); }
+    try { await blogRequest("DELETE", token, id); setBlogs(current => current.filter(b => String(b.id) !== String(id))); if (String(editingId) === String(id)) resetForm(); toast.success("Blog deleted successfully"); }
     catch (error) { toast.error(error instanceof Error ? error.message : "Failed to delete blog"); }
   };
 
