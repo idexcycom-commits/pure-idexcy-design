@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { addOrder } from "@/lib/adminStore";
 import { useAuth } from "@/hooks/useAuth";
 import type { CustomerDetails } from "./CartPage";
 
@@ -35,7 +33,7 @@ const CheckoutPage = () => {
   const [processing, setProcessing] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, token } = useAuth();
 
   useEffect(() => {
     if (!user) {
@@ -123,19 +121,18 @@ const CheckoutPage = () => {
       const ok = await loadRazorpay();
       if (!ok) throw new Error("Failed to load Razorpay");
 
-      const { data, error } = await supabase.functions.invoke("razorpay-create-order", {
-        body: {
+      const createRes = await fetch("/api/razorpay/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           amount: subtotal,
           currency: "INR",
           receipt: `idexcy_${Date.now()}`,
-          notes: {
-            customer_name: customer?.name ?? "",
-            customer_email: customer?.email ?? "",
-            customer_phone: customer?.phone ?? "",
-          },
-        },
+          notes: { customer_name: customer?.name ?? "", customer_email: customer?.email ?? "", customer_phone: customer?.phone ?? "" },
+        }),
       });
-      if (error) throw error;
+      const data = await createRes.json().catch(() => ({}));
+      if (!createRes.ok) throw new Error(data?.error || `Could not create payment order (${createRes.status})`);
       const { order, keyId } = data as { order: any; keyId: string };
 
       const rzp = new window.Razorpay({
@@ -156,14 +153,17 @@ const CheckoutPage = () => {
         theme: { color: "#c9a24a" },
         handler: async (response: any) => {
           try {
-            const { data: v, error: verr } = await supabase.functions.invoke("razorpay-verify", {
-              body: response,
+            const verifyRes = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
             });
-            if (verr || !v?.valid) throw new Error("Signature verification failed");
+            const v = await verifyRes.json().catch(() => ({}));
+            if (!verifyRes.ok || !v?.valid) throw new Error("Signature verification failed");
 
             // Push order to backend API
             const orderPayload = {
-              userId: user?.id ?? 1,
+              userId: user?.id,
               razorpay: {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
@@ -181,38 +181,20 @@ const CheckoutPage = () => {
                 pincode: customer?.pincode ?? "",
               },
               items: items.map((i) => ({
-                productId: 1,
+                productId: Number(i.id),
                 quantity: i.quantity,
               })),
             };
 
-            const { error: oerr } = await supabase.functions.invoke("orders-proxy", {
-              body: orderPayload,
+            const orderRes = await fetch("/api/orders", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+              body: JSON.stringify(orderPayload),
             });
-            if (oerr) {
-              console.error("orders-proxy error", oerr);
-              toast.error("Order saved locally but backend sync failed.");
+            const orderResult = await orderRes.json().catch(() => ({}));
+            if (!orderRes.ok || orderResult?.ok === false) {
+              throw new Error(orderResult?.error || `Order could not be saved (${orderRes.status}). Contact support with payment ID ${response.razorpay_payment_id}.`);
             }
-
-            addOrder({
-              id: order.id,
-              createdAt: new Date().toISOString(),
-              customer: {
-                name: customer?.name ?? "",
-                email: customer?.email ?? "",
-                phone: customer?.phone ?? "",
-                location: `${customer?.location ?? ""}, ${customer?.city ?? ""}, ${customer?.state ?? ""} - ${customer?.pincode ?? ""}`,
-              },
-              items: items.map((i) => ({
-                id: i.id,
-                name: i.name,
-                price: i.price,
-                quantity: i.quantity,
-              })),
-              total: subtotal,
-              status: "paid",
-              paymentId: response?.razorpay_payment_id,
-            });
             clear();
             setPlacedOrderId(order.id);
             toast.success(`Order placed — ${order.id}`);
