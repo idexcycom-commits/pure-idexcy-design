@@ -68,7 +68,7 @@ const BlogManager = () => {
     } catch (error) { toast.error(error instanceof Error ? error.message : "Failed to load blogs"); }
     finally { setLoading(false); }
   };
-  useEffect(() => { void loadBlogs(); }, []);
+  useEffect(() => { void loadBlogs(); }, [token]);
 
   const resetForm = () => { setEditingId(null); setForm(emptyForm()); };
 
