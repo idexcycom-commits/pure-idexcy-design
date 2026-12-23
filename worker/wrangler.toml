@@ -1,3 +1,7 @@
 name = "idexcy-auth-proxy"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
+[[services]]
+binding = "API"
+service = "d1-server"
+remote = true
