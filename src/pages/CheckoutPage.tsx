@@ -129,8 +129,8 @@ const CheckoutPage = () => {
         }),
       });
       const data = await createRes.json().catch(() => ({}));
-      if (!createRes.ok) throw new Error(data?.error || `Could not create payment order (${createRes.status})`);
-      const { order, keyId } = data as { order: any; keyId: string };
+      if (!createRes.ok || data?.success === false || data?.ok === false) throw new Error(data?.message || data?.error || `Could not create payment order (${createRes.status})`);
+      const { order, keyId } = data as { order: any; keyId: string };\n      if (!order?.id || !keyId || !Number.isFinite(Number(order.amount))) throw new Error("The payment service returned incomplete order details.");\n      if (Number(order.amount) !== Math.round(subtotal * 100)) throw new Error("The product price has changed. Please return to your cart and refresh before paying.");
 
       const rzp = new window.Razorpay({
         key: keyId,
@@ -156,7 +156,7 @@ const CheckoutPage = () => {
               body: JSON.stringify(response),
             });
             const v = await verifyRes.json().catch(() => ({}));
-            if (!verifyRes.ok || !v?.valid) throw new Error("Signature verification failed");
+            if (!verifyRes.ok || v?.success === false || !v?.valid) throw new Error(v?.message || "Payment signature verification failed.");
 
             // Push order to backend API
             const orderPayload = {
