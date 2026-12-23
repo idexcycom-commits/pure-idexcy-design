@@ -6,6 +6,8 @@ import OrderDetails from "@/components/OrderDetails";
 import { useAuth } from "@/hooks/useAuth";
 import BlogManager from "@/components/admin/BlogManager";
 
+const ADMIN_API_BASE_URL = "https://d1-server.idexcy-com.workers.dev";
+
 const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -51,7 +53,7 @@ type ApiOrder = {
 
 async function fetchJson<T>(resource: "users" | "products" | "orders", token: string | null): Promise<{ data: T | null; error: string | null }> {
   try {
-    const res = await fetch(`/api/admin/${resource}`, {
+    const res = await fetch(`${ADMIN_API_BASE_URL}/api/admin/${resource}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     const json = await res.json().catch(() => ({}));
@@ -65,7 +67,7 @@ async function fetchJson<T>(resource: "users" | "products" | "orders", token: st
 const ORDER_STATUSES = ["Received", "In Transit", "Delivered", "Unable to Reach"] as const;
 
 async function updateOrderStatus(id: string | number, order_status: string, token: string | null) {
-  const res = await fetch(`/api/admin/orders/${encodeURIComponent(String(id))}/status`, {
+  const res = await fetch(`${ADMIN_API_BASE_URL}/api/admin/orders/${encodeURIComponent(String(id))}/status`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify({ order_status }),
