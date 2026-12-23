@@ -49,7 +49,7 @@ type ApiOrder = {
   items?: unknown;
 };
 
-async function fetchJson<T>(resource: "users" | "products" | "orders"): Promise<{ data: T | null; error: string | null }> {
+async function fetchJson<T>(resource: "users" | "products" | "orders", token: string | null): Promise<{ data: T | null; error: string | null }> {
   try {
     const res = await fetch(`/api/admin/${resource}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -110,9 +110,9 @@ const AdminPage = () => {
   const loadAll = async () => {
     setLoading(true);
     const [u, p, o] = await Promise.all([
-      fetchJson<{ users?: ApiUser[] }>("users"),
-      fetchJson<{ products?: ApiProduct[] }>("products"),
-      fetchJson<{ orders?: ApiOrder[] }>("orders"),
+      fetchJson<{ users?: ApiUser[] }>("users", token),
+      fetchJson<{ products?: ApiProduct[] }>("products", token),
+      fetchJson<{ orders?: ApiOrder[] }>("orders", token),
     ]);
     setUsers(u.data?.users ?? []);
     setProducts(p.data?.products ?? []);
