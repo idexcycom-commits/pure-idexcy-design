@@ -29,10 +29,11 @@ const Ctx = createContext<AuthCtx>({
   signOut: async () => {},
 });
 
-// The site Worker forwards same-origin /api/* requests to the d1-server service binding.
-// Keeping requests same-origin avoids exposing a second API origin and avoids browser CORS issues.
+// Authentication always uses the deployed D1 server API, including during local development.
+const AUTH_API_BASE_URL = "https://d1-server.idexcy-com.workers.dev";
+
 async function authRequest<T>(action: "login" | "register" | "verify-email", payload: Record<string, string>): Promise<T> {
-  const response = await fetch(`/api/${action}`, {
+  const response = await fetch(`${AUTH_API_BASE_URL}/api/${action}`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify(payload),
